@@ -46,10 +46,6 @@ src/
 
 Icon lookup order: `assets/data/cdn.json` → ff-resources PNG list → ASTC decode. Any source can be disabled in Settings. Astc decoding loads the vendored WASM from `assets/vendor/astc_decode_bg.wasm`.
 
-## Design
-
-The Vault Index: a modern collector-console UI generated with Google Stitch and ported to plain CSS. Layered charcoal surfaces, one amber signal colour, rarity-tinted collectible cards, Space Grotesk / Inter / JetBrains Mono type, and a responsive item inspector. Light and dark themes and reduced-motion preferences are preserved. See `DESIGN.md`.
-
 ## Credits
 
 Built by [0xMe](https://github.com/0xMe). Free Fire resources and assets © Garena. Not affiliated with Garena or Free Fire; assets are provided for educational and non-commercial use only.
