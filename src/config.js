@@ -7,10 +7,14 @@ export const CONFIG = {
 export const FF_PNG_BASE =
   "https://raw.githubusercontent.com/0xme/ff-resources/refs/heads/main/pngs/300x300/";
 
+export const OBB_SPRITE_BASE =
+  "https://raw.githubusercontent.com/0xMe/ff-obb-pngs/refs/heads/main/SPRITES/";
+
 export const ENUM_FIELDS = ["Rare", "itemType", "collectionType"];
 
 export const SOURCE_OPTIONS = [
   { id: "cdn", label: "CDN mapping", detail: "assets/data/cdn.json", key: "source.cdn" },
+  { id: "obb", label: "OBB sprites", detail: "ff-obb-pngs / SPRITES", key: "source.obb" },
   { id: "pngs", label: "Icon list", detail: "ff-resources pngs list", key: "source.pngs" },
   { id: "astc", label: "ASTC fallback", detail: "live CDN textures", key: "source.astc" },
 ];
@@ -40,6 +44,7 @@ export const store = {
   currentItems: [],
   pngsList: [],
   pngsSet: new Set(),
+  obbSet: new Set(),
   cdnMap: new Map(),
   activeFilters: { Rare: "", itemType: "", collectionType: "" },
 };

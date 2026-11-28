@@ -1,4 +1,4 @@
-import { FF_PNG_BASE, store } from "../config.js";
+import { FF_PNG_BASE, OBB_SPRITE_BASE, store } from "../config.js";
 import { smartFetch } from "./cache.js";
 import { isEnabled } from "./settings.js";
 import {
@@ -21,7 +21,7 @@ let resolveToken = 0;
 const astcIconPromises = new Map();
 const astcIconResolvedKeys = new Set();
 const astcIconQueue = [];
-const iconSourceTimings = { cdn: [], pngs: [], astc: [], unknown: [] };
+const iconSourceTimings = { cdn: [], obb: [], pngs: [], astc: [], unknown: [] };
 const iconLoadStart = new WeakMap();
 let astcActiveDecodes = 0;
 let astcDecoderPromise = null;
@@ -35,6 +35,13 @@ export function resolveItemIcon(item, img, onResolved) {
   const cdnUrl = isEnabled("source.cdn") && itemId ? store.cdnMap.get(itemId) : null;
   if (cdnUrl && !failedIconUrls.has(cdnUrl)) {
     candidates.push({ src: cdnUrl, source: "cdn" });
+  }
+
+  if (isEnabled("source.obb") && item.icon && store.obbSet.has(item.icon)) {
+    const obbUrl = `${OBB_SPRITE_BASE}${item.icon}.png`;
+    if (!failedIconUrls.has(obbUrl)) {
+      candidates.push({ src: obbUrl, source: "obb" });
+    }
   }
 
   if (

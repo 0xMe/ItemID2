@@ -28,7 +28,7 @@ Used on phones and desktops against a static GitHub Pages deployment. The shippe
 - Autocomplete with keyboard navigation and `/` focus shortcut.
 - Data-derived rarity, type, and collection filters plus removable filter chips.
 - Gallery feed and adaptive list-detail layout; selected item can be shared to Telegram or opened in Google Lens.
-- Raw asset mode over the PNG list; three icon sources (cdn.json, ff-resources PNGs, ASTC WASM decode) with load timings, cache clearing, and source settings.
+- Raw asset mode over the PNG list; four icon sources (cdn.json, ff-obb-pngs OBB sprites, ff-resources PNGs, ASTC WASM decode) with load timings, cache clearing, and source settings.
 - Light/dark themes and reduced-motion support.
 - Static public hosting only: plain HTML/CSS/ES modules, no backend, no build server required.
 - Must stay light enough for low-end phones and constrained data connections.
@@ -42,7 +42,7 @@ The product name is "FF Archive" (the page title also uses "Item archive"). It i
 ## Evidence on Hand
 
 - `assets/data/itemData.json`: shipped item records.
-- `assets/data/cdn.json` and `assets/data/pngs.json`: icon source inventories.
+- `assets/data/cdn.json` and `assets/data/pngs.json`: local icon source inventories; the OBB sprite list is fetched and parsed at runtime from `ff-obb-pngs/list.json`.
 - `assets/vendor/astc_decode_bg.wasm` and `src/vendor/astc-decode.js`: ASTC decoding path.
 - `README.md`: feature and behavior inventory.
 - No testimonials, benchmarks, usage metrics, or official Garena assets beyond the item data/icons are on hand; future work must not fabricate them.
