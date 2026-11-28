@@ -6,7 +6,7 @@ export function createAutocomplete({ input, getItems, limit, onChoose }) {
   dropdown.className = "autocomplete";
   dropdown.id = "autocomplete-dropdown";
   dropdown.hidden = true;
-  input.closest(".controls").append(dropdown);
+  input.closest(".search-shell").append(dropdown);
 
   let matches = [];
   let activeIndex = -1;

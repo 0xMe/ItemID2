@@ -16,6 +16,8 @@ const ASTC_ICON_CACHE_LIMIT = 200;
 
 export const ICON_UNKNOWN_URL = `${FF_PNG_BASE}UI_EPFP_unknown.png`;
 
+const failedIconUrls = new Set();
+let resolveToken = 0;
 const astcIconPromises = new Map();
 const astcIconResolvedKeys = new Set();
 const astcIconQueue = [];
@@ -27,17 +29,12 @@ let astcGeneration = 0;
 
 export function resolveItemIcon(item, img, onResolved) {
   const startedAt = performance.now();
-  const finish = (src, source) => {
-    if (img) img.dataset.iconSource = source;
-    onResolved(src);
-    trackIconLoad(img, startedAt, source);
-  };
   const itemId = item?.itemID != null ? String(item.itemID) : null;
+  const candidates = [];
 
   const cdnUrl = isEnabled("source.cdn") && itemId ? store.cdnMap.get(itemId) : null;
-  if (cdnUrl) {
-    finish(cdnUrl, "cdn");
-    return;
+  if (cdnUrl && !failedIconUrls.has(cdnUrl)) {
+    candidates.push({ src: cdnUrl, source: "cdn" });
   }
 
   if (
@@ -45,19 +42,58 @@ export function resolveItemIcon(item, img, onResolved) {
     item.icon &&
     store.pngsSet.has(`${item.icon}.png`)
   ) {
-    finish(`${FF_PNG_BASE}${item.icon}.png`, "pngs");
-    return;
+    const pngUrl = `${FF_PNG_BASE}${item.icon}.png`;
+    if (!failedIconUrls.has(pngUrl)) candidates.push({ src: pngUrl, source: "pngs" });
   }
 
   if (itemId && isEnabled("source.astc")) {
-    if (img) img.dataset.iconSource = "astc";
-    getAstcIconUrl(itemId).then((decodedUrl) => {
-      finish(decodedUrl || ICON_UNKNOWN_URL, decodedUrl ? "astc" : "unknown");
-    });
-    return;
+    candidates.push({ decode: true, source: "astc" });
   }
 
-  finish(ICON_UNKNOWN_URL, "unknown");
+  candidates.push({ src: ICON_UNKNOWN_URL, source: "unknown" });
+
+  // A card can be re-rendered while a fallback is still in flight; ignore stale results.
+  const token = String(++resolveToken);
+  if (img) img.dataset.resolveToken = token;
+  const current = () => !img || img.dataset.resolveToken === token;
+
+  const finish = (src, source) => {
+    if (!current()) return;
+    if (img) img.dataset.iconSource = source;
+    onResolved(src);
+    trackIconLoad(img, startedAt, source);
+  };
+
+  const attempt = (index) => {
+    if (!current() || index >= candidates.length) return;
+    const candidate = candidates[index];
+
+    if (candidate.decode) {
+      getAstcIconUrl(itemId).then((url) => {
+        if (!current()) return;
+        if (url) finish(url, "astc");
+        else attempt(index + 1);
+      });
+      return;
+    }
+
+    // The unknown placeholder is local knowledge — no need to probe it.
+    if (candidate.source === "unknown") {
+      finish(candidate.src, "unknown");
+      return;
+    }
+
+    const probe = new Image();
+    probe.crossOrigin = "anonymous";
+    probe.onload = () => finish(candidate.src, candidate.source);
+    probe.onerror = () => {
+      failedIconUrls.add(candidate.src);
+      attempt(index + 1);
+    };
+    probe.src = candidate.src;
+  };
+
+  attempt(0);
 }
 
 export function trackIconLoad(img, startedAt, source) {
@@ -77,6 +113,7 @@ function recordIconLoad(img) {
 }
 
 export function clearIconCache() {
+  failedIconUrls.clear();
   astcGeneration += 1;
   for (const task of astcIconQueue) task.resolve(null);
   astcIconQueue.length = 0;

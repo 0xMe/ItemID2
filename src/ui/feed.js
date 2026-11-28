@@ -1,6 +1,7 @@
 import { FF_PNG_BASE } from "../config.js";
 import { resolveItemIcon, trackIconLoad } from "../data/icon-source.js";
 import { isEnabled } from "../data/settings.js";
+import { formatEnumLabel } from "../utils/format.js";
 
 const RARITY_BG = {
   WHITE: "UI_GachaLimit_QualitySlotBg2_01.png",
@@ -16,7 +17,7 @@ const RARITY_BG = {
 };
 
 export function createFeed({ dom, onSelect }) {
-  function createCard({ item, src, rarity, rarityBg, id, name, selected, resolve }) {
+  function createCard({ item, src, rarity, rarityBg, id, name, type, selected, resolve }) {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "item-card";
@@ -41,15 +42,31 @@ export function createFeed({ dom, onSelect }) {
     }
     media.append(image);
 
+    if (rarity && rarity !== "NONE") {
+      const badge = document.createElement("span");
+      badge.className = "item-card__badge mono";
+      badge.textContent = formatEnumLabel(rarity);
+      media.append(badge);
+    }
+    if (resolve) {
+      const tag = document.createElement("span");
+      tag.className = "item-card__tag mono";
+      tag.textContent = "raw asset";
+      media.append(tag);
+    }
+
     const meta = document.createElement("span");
     meta.className = "item-card__meta";
     const idEl = document.createElement("span");
     idEl.className = "item-card__id mono";
-    idEl.textContent = id;
+    idEl.textContent = id === "asset" ? "RAW ASSET" : `#${id}`;
     const nameEl = document.createElement("span");
     nameEl.className = "item-card__name";
     nameEl.textContent = name;
-    meta.append(idEl, nameEl);
+    const typeEl = document.createElement("span");
+    typeEl.className = "item-card__type mono";
+    typeEl.textContent = resolve ? "PNG · source file" : type ? formatEnumLabel(type) : "Free Fire item";
+    meta.append(idEl, nameEl, typeEl);
 
     card.append(media, meta);
     card.addEventListener("click", () => onSelect(item, image.src, image, card));
@@ -89,6 +106,7 @@ export function createFeed({ dom, onSelect }) {
           rarityBg: RARITY_BG[item.Rare],
           id: item.itemID == null ? "—" : item.itemID,
           name: item.description || item.icon || "Untitled",
+          type: item.itemType,
           selected: selected?.itemID === item.itemID,
         });
         resolveItemIcon(item, card.querySelector("img"), (iconSrc) => {

@@ -2,7 +2,7 @@ export function createTheme({ toggle, meta }) {
   function apply(theme) {
     document.documentElement.dataset.theme = theme;
     toggle.setAttribute("aria-checked", String(theme === "light"));
-    if (meta) meta.content = theme === "light" ? "#f4efe4" : "#171410";
+    if (meta) meta.content = theme === "light" ? "#f5f6fa" : "#0c0e13";
   }
 
   function stored() {

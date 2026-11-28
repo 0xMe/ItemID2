@@ -26,18 +26,18 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="mask-icon" href="icon/ff-item-icon.svg" color="#b7791f">
-  <meta name="theme-color" content="#171410">
+  <link rel="mask-icon" href="icon/ff-item-icon.svg" color="#ffb63c">
+  <meta name="theme-color" content="#0c0e13">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://raw.githubusercontent.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="src/styles/archive/tokens.css">
-  <link rel="stylesheet" href="src/styles/archive/base.css">
-  <link rel="stylesheet" href="src/styles/archive/components.css">
-  <link rel="stylesheet" href="src/styles/archive/responsive.css">
+  <link rel="stylesheet" href="src/styles/vault/tokens.css">
+  <link rel="stylesheet" href="src/styles/vault/base.css">
+  <link rel="stylesheet" href="src/styles/vault/components.css">
+  <link rel="stylesheet" href="src/styles/vault/responsive.css">
 
   <meta name="google-site-verification" content="J20YkdBYbFS0_YZdIu9Z-sKGKzYZfqOFFkQ0numjLq0">
 
@@ -63,35 +63,63 @@
     <p class="noscript mono">This archive needs JavaScript to load and filter the item index.</p>
   </noscript>
 
-  <div class="app">
-    <header class="app-bar">
-      <div class="app-bar__lead">
-          <span class="app-bar__mark" aria-hidden="true"><img src="icon/ff-item-icon.svg" alt="" width="26" height="26" /></span>
-        <div class="app-bar__titles">
-          <span class="app-bar__title">Item archive</span>
-          <span class="app-bar__subtitle mono">Free Fire / index<span id="last-updated" class="app-bar__updated" hidden></span></span>
-        </div>
-      </div>
+  <header class="app-bar">
+    <div class="app-bar__inner">
+      <a class="brand" href="./" aria-label="FF Archive home">
+        <span class="brand__mark" aria-hidden="true"><img src="icon/ff-item-icon.svg" alt="" width="24" height="24"></span>
+        <span class="brand__text">
+          <span class="brand__title">FF Archive</span>
+          <span class="brand__sub mono">Free Fire / item index</span>
+        </span>
+      </a>
+
+      <span class="status-pill"><i aria-hidden="true"></i>Index ready<span id="last-updated" class="app-bar__updated" hidden></span></span>
+
       <div class="app-bar__actions">
         <button id="stats-btn" class="icon-btn" type="button" aria-label="Show icon source timings" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         </button>
         <button id="settings-open" class="icon-btn" type="button" aria-label="Open settings" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <div class="controls">
-      <div class="search-bar" id="input_search_bg">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search the archive" aria-label="Search items">
-        <button id="clear_btn" class="search-bar__clear" type="button" aria-label="Clear search" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
+  <div class="app">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__top">
+        <span class="hero__meta mono"><i aria-hidden="true"></i>Global index · <strong id="hero-count">—</strong> items</span>
       </div>
 
-      <div id="active-filters" class="chip-row" aria-label="Active filters"></div>
+      <h2 id="hero-title" class="hero__title">Every item. <em>One index.</em></h2>
+      <p class="hero__sub">Search Free Fire cosmetics, bundles, avatars and raw assets by name, ID, rarity or description. Boolean queries supported.</p>
+
+      <div class="search-shell">
+        <div class="search-bar" id="input_search_bg">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search by name, ID or description…" aria-label="Search items">
+          <kbd class="kbd" aria-hidden="true">/</kbd>
+          <button id="clear_btn" class="search-bar__clear" type="button" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="quick-queries" aria-label="Quick queries">
+        <span>Quick queries</span>
+        <button class="quick-chip" type="button" data-query="Aura && Purple">Aura + Purple</button>
+        <button class="quick-chip" type="button" data-query="Katana">Katana</button>
+        <button class="quick-chip" type="button" data-query="Rare:RED">Red rarity</button>
+        <button class="quick-chip" type="button" data-query="Bundle">Bundles</button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Archive filters">
+      <div class="controls__head">
+        <span>Filters</span>
+        <span class="controls__hint mono">&amp; = AND · &amp;&amp; = OR · field:value = exact</span>
+      </div>
 
       <div class="fields">
         <label class="field">
@@ -108,6 +136,8 @@
         </label>
       </div>
 
+      <div id="active-filters" class="chip-row" aria-label="Active filters"></div>
+
       <div class="control-foot">
         <div class="segmented" role="group" aria-label="Archive view">
           <button id="AllItem_btn" type="button" value="2" aria-pressed="true">Items</button>
@@ -115,7 +145,7 @@
         </div>
         <p id="result-meta" class="mono" aria-live="polite">Loading archive…</p>
       </div>
-    </div>
+    </section>
 
     <div class="panes">
       <main class="feed-pane">
@@ -138,7 +168,7 @@
   <div id="mainnnnn-bg" class="overlay" hidden>
     <div id="dialog-panel" class="dialog" role="dialog" aria-modal="true" aria-label="Item details">
       <button id="hide_dialg_btn" class="icon-btn dialog__close" type="button" aria-label="Close details">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
       <div id="detail-slot"></div>
     </div>
@@ -149,7 +179,7 @@
     <div class="drawer__head">
       <h2 id="settings-title">Settings</h2>
       <button id="settings-close-btn" class="icon-btn" type="button" aria-label="Close settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
     <div class="drawer__body">

@@ -1,0 +1,93 @@
+/* FF Archive · Vault UI · responsive */
+
+.search-shell { position: relative; }
+
+@media (max-width: 599px) {
+  .status-pill { display: none; }
+  .brand__sub { font-size: 0.5625rem; }
+
+  .hero {
+    margin-top: 16px;
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+  .hero__top { margin-bottom: 16px; }
+  .hero__meta { width: 100%; }
+  .hero__title { font-size: 2rem; }
+  .hero__sub { font-size: 0.875rem; }
+  .search-bar { min-height: 54px; margin-top: 20px; }
+  .search-bar input { font-size: 0.875rem; }
+  .quick-queries { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .quick-queries::-webkit-scrollbar { display: none; }
+  .quick-queries > span, .quick-chip { flex: none; white-space: nowrap; }
+
+  .controls { padding: 16px; }
+  .controls__hint { display: none; }
+  .fields { grid-template-columns: 1fr; gap: 10px; }
+  .control-foot { flex-wrap: wrap; row-gap: 10px; }
+  #result-meta { width: 100%; text-align: left; }
+
+  .feed { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .feed[data-mode="assets"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .item-card { padding: 6px; border-radius: 10px; }
+  .item-card__media { border-radius: 6px; }
+  .item-card__media::after { border-radius: 6px; }
+  .item-card__meta { padding: 6px 1px 1px; gap: 2px; }
+  .item-card__id { font-size: 0.53125rem; }
+  .item-card__name { font-size: 0.6875rem; line-height: 1.2; }
+  .item-card__type { display: none; }
+  .item-card__badge { top: 4px; right: 4px; padding: 2px 5px; font-size: 0.5rem; letter-spacing: 0; }
+  .item-card__tag { display: none; }
+
+  .pagination-wrap { margin-top: 22px; }
+  .pagination > button { min-width: 34px; height: 34px; }
+
+  .detail__art { min-height: 200px; padding: 24px; }
+  .detail__art img { max-height: 240px; }
+  .detail__info { padding: 16px; gap: 10px; }
+  .detail__actions .btn--filled { flex: 1; }
+
+  .overlay { padding: 12px; }
+  .dialog { max-height: calc(100dvh - 24px); }
+  .stats-sheet { right: 8px; bottom: 8px; left: 8px; padding: 16px; }
+  .footer { margin-top: 36px; }
+}
+
+@media (min-width: 600px) and (max-width: 839px) {
+  .feed,
+  .feed[data-mode="assets"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 840px) {
+  .panes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--pane);
+    gap: 24px;
+    align-items: start;
+  }
+  .detail-pane {
+    display: block;
+    position: sticky;
+    top: 92px;
+    min-height: 340px;
+    max-height: calc(100dvh - 116px);
+    overflow-y: auto;
+  }
+  .detail__empty { min-height: 300px; }
+  .feed { gap: 14px; }
+}
+
+@media (min-width: 1200px) {
+  :root { --pane: 400px; }
+  .app-bar__inner { min-height: 72px; }
+  .hero { padding: 34px 40px; }
+  .hero__title { font-size: clamp(2.75rem, 4vw, 3.5rem); }
+  .search-bar { min-height: 62px; }
+  .search-bar input { font-size: 1rem; }
+  .fields { gap: 16px; }
+  .feed { gap: 18px; }
+  .panes { gap: 32px; }
+  .detail__art { padding: 40px; }
+  .detail__art img { max-height: 340px; }
+  .detail__info { padding: 24px; }
+}

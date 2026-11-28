@@ -48,7 +48,7 @@ Icon lookup order: `assets/data/cdn.json` → ff-resources PNG list → ASTC dec
 
 ## Design
 
-The Accession Catalogue: a restrained editorial treatment with a compact type scale, ruled surfaces, and quiet motion that respects reduced-motion preferences.
+The Vault Index: a modern collector-console UI generated with Google Stitch and ported to plain CSS. Layered charcoal surfaces, one amber signal colour, rarity-tinted collectible cards, Space Grotesk / Inter / JetBrains Mono type, and a responsive item inspector. Light and dark themes and reduced-motion preferences are preserved. See `DESIGN.md`.
 
 ## Credits
 

@@ -87,6 +87,7 @@ async function init() {
 
   try {
     await loadRepository();
+    if (dom.heroCount) dom.heroCount.textContent = formatCount(store.items.length);
     buildEnums();
     handleDisplayBasedOnURL();
   } catch (error) {
@@ -157,6 +158,7 @@ function cacheDom() {
     detailPane: "detail-pane",
     detailSlot: "detail-slot",
     lastUpdated: "last-updated",
+    heroCount: "hero-count",
   };
   for (const [key, id] of Object.entries(ids)) dom[key] = document.getElementById(id);
 
@@ -190,6 +192,16 @@ function bindEvents() {
     applyView(1);
     dom.search.focus();
   });
+
+  for (const chip of document.querySelectorAll(".quick-chip")) {
+    chip.addEventListener("click", () => {
+      dom.search.value = chip.dataset.query || "";
+      dom.clear.hidden = !dom.search.value;
+      clearFilters();
+      applyView(1);
+      dom.search.focus();
+    });
+  }
 
   for (const [value, button] of Object.entries(dom.modeButtons)) {
     button.addEventListener("click", () => {

@@ -1,0 +1,113 @@
+/* FF Archive · Vault UI · generated with Google Stitch · 2026-11-28
+   Design language: dark tactical vault, amber signal colour, collector-grade cards. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0c0e13;
+  --surface: #111318;
+  --surface-1: #1a1b21;
+  --surface-2: #1e1f25;
+  --surface-3: #282a2f;
+  --surface-4: #33353a;
+
+  /* Text */
+  --ink: #e2e2e9;
+  --ink-soft: #b6b7c0;
+  --ink-faint: #92939c;
+  --ink-invert: #16171c;
+
+  /* Lines */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Signal */
+  --accent: #ffb63c;
+  --accent-bright: #ffdaa9;
+  --accent-ink: #2a1a00;
+  --accent-wash: rgba(255, 182, 60, 0.13);
+  --accent-line: rgba(255, 182, 60, 0.42);
+  --good: #7fd6a3;
+  --bad: #ff8f80;
+
+  /* Overlays */
+  --scrim: rgba(5, 6, 9, 0.76);
+  --shadow: rgba(0, 0, 0, 0.55);
+  --glow: rgba(255, 182, 60, 0.22);
+
+  /* Rarity */
+  --rarity-none: #8f9099;
+  --rarity-white: #dfe2e8;
+  --rarity-green: #7fd6a3;
+  --rarity-blue: #8cc6ff;
+  --rarity-purple: #c6a6ff;
+  --rarity-orange: #ffc061;
+  --rarity-red: #ff8f80;
+  --rarity-purple-plus: #d8b4ff;
+  --rarity-orange-plus: #ffd89a;
+
+  /* Type */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion & metrics */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.42, 1.4, 0.36, 1);
+  --fast: 140ms;
+  --dur: 240ms;
+  --slow: 380ms;
+  --shell: 1600px;
+  --gutter: clamp(16px, 3vw, 48px);
+  --pane: 380px;
+  --radius: 14px;
+  --radius-lg: 20px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --surface-1: #f1f2f6;
+  --surface-2: #eaecf2;
+  --surface-3: #dfe2ea;
+  --surface-4: #d2d6e0;
+  --ink: #191c23;
+  --ink-soft: #4d525e;
+  --ink-faint: #6d7380;
+  --ink-invert: #ffffff;
+  --line: rgba(25, 28, 35, 0.1);
+  --line-strong: rgba(25, 28, 35, 0.18);
+  --accent: #a96400;
+  --accent-bright: #8a4f00;
+  --accent-ink: #ffffff;
+  --accent-wash: rgba(169, 100, 0, 0.1);
+  --accent-line: rgba(169, 100, 0, 0.4);
+  --good: #247a4d;
+  --bad: #bd4235;
+  --scrim: rgba(18, 20, 26, 0.5);
+  --shadow: rgba(25, 28, 35, 0.16);
+  --glow: rgba(169, 100, 0, 0.18);
+  --rarity-none: #7c828f;
+  --rarity-white: #5f6470;
+  --rarity-green: #247a4d;
+  --rarity-blue: #2f6dad;
+  --rarity-purple: #774fb5;
+  --rarity-orange: #a96400;
+  --rarity-red: #bd4235;
+  --rarity-purple-plus: #66409c;
+  --rarity-orange-plus: #a96a12;
+}
+
+[data-rarity="NONE"] { --rarity: var(--rarity-none); }
+[data-rarity="WHITE"] { --rarity: var(--rarity-white); }
+[data-rarity="GREEN"] { --rarity: var(--rarity-green); }
+[data-rarity="BLUE"] { --rarity: var(--rarity-blue); }
+[data-rarity="PURPLE"] { --rarity: var(--rarity-purple); }
+[data-rarity="ORANGE"] { --rarity: var(--rarity-orange); }
+[data-rarity="RED"] { --rarity: var(--rarity-red); }
+[data-rarity="Red"] { --rarity: var(--rarity-red); }
+[data-rarity="PURPLE_PLUS"] { --rarity: var(--rarity-purple-plus); }
+[data-rarity="ORANGE_PLUS"] { --rarity: var(--rarity-orange-plus); }
+[data-rarity="CARD"] { --rarity: var(--rarity-orange); }
