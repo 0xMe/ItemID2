@@ -151,6 +151,7 @@ function cacheDom() {
     scrim: "drawer-scrim",
     commitList: "commit-list",
     sourceSettings: "source-settings",
+    displaySettings: "display-settings",
     clearCache: "clear-icon-cache",
     themeToggle: "setting-toggle-appearance-autoLanguage",
     overlay: "mainnnnn-bg",

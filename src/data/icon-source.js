@@ -1,6 +1,6 @@
 import { FF_PNG_BASE, OBB_SPRITE_BASE, SHAH_ICON_BASE, store } from "../config.js";
 import { smartFetch } from "./cache.js";
-import { isEnabled } from "./settings.js";
+import { getSourceOrder, isEnabled } from "./settings.js";
 import {
   decodeASTCTexture,
   drawToCanvas,
@@ -32,36 +32,44 @@ export function resolveItemIcon(item, img, onResolved) {
   const itemId = item?.itemID != null ? String(item.itemID) : null;
   const candidates = [];
 
-  const cdnUrl = isEnabled("source.cdn") && itemId ? store.cdnMap.get(itemId) : null;
-  if (cdnUrl && !failedIconUrls.has(cdnUrl)) {
-    candidates.push({ src: cdnUrl, source: "cdn" });
-  }
+  const addUrl = (url, source) => {
+    if (url && !failedIconUrls.has(url)) candidates.push({ src: url, source });
+  };
 
-  if (isEnabled("source.obb") && item.icon && store.obbSet.has(item.icon)) {
-    const obbUrl = `${OBB_SPRITE_BASE}${item.icon}.png`;
-    if (!failedIconUrls.has(obbUrl)) {
-      candidates.push({ src: obbUrl, source: "obb" });
+  for (const id of getSourceOrder()) {
+    switch (id) {
+      case "astc":
+        if (itemId && isEnabled("source.astc")) {
+          candidates.push({ decode: true, source: "astc" });
+        }
+        break;
+      case "cdn":
+        if (isEnabled("source.cdn") && itemId) {
+          addUrl(store.cdnMap.get(itemId), "cdn");
+        }
+        break;
+      case "obb":
+        if (isEnabled("source.obb") && item.icon && store.obbSet.has(item.icon)) {
+          addUrl(`${OBB_SPRITE_BASE}${item.icon}.png`, "obb");
+        }
+        break;
+      case "pngs":
+        if (
+          isEnabled("source.pngs") &&
+          item.icon &&
+          store.pngsSet.has(`${item.icon}.png`)
+        ) {
+          addUrl(`${FF_PNG_BASE}${item.icon}.png`, "pngs");
+        }
+        break;
+      case "backup":
+        if (itemId && isEnabled("source.backup")) {
+          addUrl(`${SHAH_ICON_BASE}${itemId}.png`, "backup");
+        }
+        break;
+      default:
+        break;
     }
-  }
-
-  if (
-    isEnabled("source.pngs") &&
-    item.icon &&
-    store.pngsSet.has(`${item.icon}.png`)
-  ) {
-    const pngUrl = `${FF_PNG_BASE}${item.icon}.png`;
-    if (!failedIconUrls.has(pngUrl)) candidates.push({ src: pngUrl, source: "pngs" });
-  }
-
-  if (itemId && isEnabled("source.backup")) {
-    const backupUrl = `${SHAH_ICON_BASE}${itemId}.png`;
-    if (!failedIconUrls.has(backupUrl)) {
-      candidates.push({ src: backupUrl, source: "backup" });
-    }
-  }
-
-  if (itemId && isEnabled("source.astc")) {
-    candidates.push({ decode: true, source: "astc" });
   }
 
   candidates.push({ src: ICON_UNKNOWN_URL, source: "unknown" });
