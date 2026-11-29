@@ -1,4 +1,4 @@
-import { store } from "../config.js";
+import { FF_PNG_BASE, OBB_ASSET_BASE, store } from "../config.js";
 import { smartFetch } from "./cache.js";
 
 const SOURCES = {
@@ -23,21 +23,22 @@ async function readObbSprites() {
 
   try {
     const tree = JSON.parse(new TextDecoder().decode(buffer));
-    const names = new Set();
-    const visit = (node) => {
+    const paths = new Set();
+    const visit = (node, prefix = "") => {
       if (!node || typeof node !== "object") return;
       if (Array.isArray(node.contents)) {
-        for (const child of node.contents) visit(child);
+        const folder = node.name === "." ? "" : `${prefix}${node.name}/`;
+        for (const child of node.contents) visit(child, folder);
       } else if (
         node.type === "file" &&
         typeof node.name === "string" &&
         /\.png$/i.test(node.name)
       ) {
-        names.add(node.name.replace(/\.png$/i, ""));
+        paths.add(`${prefix}${node.name}`);
       }
     };
     visit(tree);
-    return [...names];
+    return [...paths];
   } catch {
     return [];
   }
@@ -69,9 +70,23 @@ export async function loadRepository() {
   }
 
   store.cdnMap = cdnMap;
-  store.obbSet = new Set(Array.isArray(obb) ? obb : []);
+  store.obbPaths = Array.isArray(obb) ? obb : [];
+  store.obbSet = new Set(
+    store.obbPaths.map((path) => path.split("/").pop().replace(/\.png$/i, "")),
+  );
   store.pngsList = Array.isArray(pngs) ? pngs : [];
   store.pngsSet = new Set(store.pngsList);
+
+  const assetSources = new Map();
+  for (const name of store.pngsList) {
+    if (name) assetSources.set(name, `${FF_PNG_BASE}${name}`);
+  }
+  for (const path of store.obbPaths) {
+    if (!assetSources.has(path)) assetSources.set(path, `${OBB_ASSET_BASE}${path}`);
+  }
+  store.assetSources = assetSources;
+  store.assetsList = [...assetSources.keys()].sort((a, b) => a.localeCompare(b));
+
   store.items = Array.isArray(items) ? items : [];
   store.currentItems = store.items;
 }

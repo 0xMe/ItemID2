@@ -1,4 +1,4 @@
-import { FF_PNG_BASE, OBB_SPRITE_BASE } from "../config.js";
+import { FF_PNG_BASE, OBB_ASSET_BASE } from "../config.js";
 import { formatEnumLabel } from "../utils/format.js";
 import { getDominantColor } from "../utils/color.js";
 import { ICON_UNKNOWN_URL } from "../data/icon-source.js";
@@ -17,7 +17,7 @@ function sourceFromUrl(src) {
   if (!src) return "";
   if (src === ICON_UNKNOWN_URL) return "unknown";
   if (src.startsWith("blob:") || src.startsWith("data:")) return "astc";
-  if (src.startsWith(OBB_SPRITE_BASE)) return "obb";
+  if (src.startsWith(OBB_ASSET_BASE)) return "obb";
   if (src.startsWith(FF_PNG_BASE)) return "pngs";
   return "cdn";
 }
@@ -59,6 +59,7 @@ export function createDetailView(container, { onClose }) {
   art.className = "detail__art";
   const image = document.createElement("img");
   image.alt = "Item artwork";
+  image.dataset.autoFit = "true";
   const reveal = () => image.classList.remove("detail__img--loading");
   image.addEventListener("load", reveal);
   image.addEventListener("error", reveal);
@@ -135,10 +136,13 @@ export function createDetailView(container, { onClose }) {
 
   function setImage(src) {
     const next = src || ICON_UNKNOWN_URL;
-    if (image.getAttribute("src") === next) {
+    if (image.dataset.sourceUrl === next && image.getAttribute("src")) {
       image.classList.toggle("detail__img--loading", !image.complete);
       return;
     }
+    image.dataset.sourceUrl = next;
+    image.dataset.originalSrc = "";
+    image.dataset.fitted = "";
     image.classList.add("detail__img--loading");
     image.src = next;
     if (image.complete) image.classList.remove("detail__img--loading");

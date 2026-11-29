@@ -7,8 +7,10 @@ export const CONFIG = {
 export const FF_PNG_BASE =
   "https://raw.githubusercontent.com/0xme/ff-resources/refs/heads/main/pngs/300x300/";
 
-export const OBB_SPRITE_BASE =
-  "https://raw.githubusercontent.com/0xMe/ff-obb-pngs/refs/heads/main/SPRITES/";
+export const OBB_ASSET_BASE =
+  "https://raw.githubusercontent.com/0xMe/ff-obb-pngs/refs/heads/main/";
+
+export const OBB_SPRITE_BASE = `${OBB_ASSET_BASE}SPRITES/`;
 
 export const ENUM_FIELDS = ["Rare", "itemType", "collectionType"];
 
@@ -45,6 +47,9 @@ export const store = {
   pngsList: [],
   pngsSet: new Set(),
   obbSet: new Set(),
+  obbPaths: [],
+  assetsList: [],
+  assetSources: new Map(),
   cdnMap: new Map(),
   activeFilters: { Rare: "", itemType: "", collectionType: "" },
 };

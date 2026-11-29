@@ -43,7 +43,7 @@
   .pagination > button { min-width: 34px; height: 34px; }
 
   .detail__art { min-height: 200px; padding: 24px; }
-  .detail__art img { max-height: 240px; }
+  .detail__art img { padding: 20px; }
   .detail__info { padding: 16px; gap: 10px; }
   .detail__actions .btn--filled { flex: 1; }
 
@@ -88,6 +88,6 @@
   .feed { gap: 18px; }
   .panes { gap: 32px; }
   .detail__art { padding: 40px; }
-  .detail__art img { max-height: 340px; }
+  .detail__art img { padding: 24px; }
   .detail__info { padding: 24px; }
 }

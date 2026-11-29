@@ -79,8 +79,9 @@ export function createAutocomplete({ input, getItems, limit, onChoose }) {
     const words = query.split(/\s+/);
     matches = [];
 
-    for (const item of getItems()) {
+    for (const entry of getItems()) {
       if (matches.length >= limit) break;
+      const item = typeof entry === "string" ? { icon: entry } : entry;
       for (const field of [item.icon, item.description, item.description2, item.itemID]) {
         if (field == null) continue;
         const text = String(field);

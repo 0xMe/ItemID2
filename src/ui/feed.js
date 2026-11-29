@@ -1,4 +1,4 @@
-import { FF_PNG_BASE } from "../config.js";
+import { FF_PNG_BASE, OBB_ASSET_BASE, store } from "../config.js";
 import { resolveItemIcon, trackIconLoad } from "../data/icon-source.js";
 import { isEnabled } from "../data/settings.js";
 import { formatEnumLabel } from "../utils/format.js";
@@ -32,6 +32,7 @@ export function createFeed({ dom, onSelect }) {
     media.className = "item-card__media";
     const image = document.createElement("img");
     image.alt = "";
+    image.dataset.autoFit = "true";
     image.loading = isEnabled("option.lazy") ? "lazy" : "eager";
     image.decoding = "async";
     image.crossOrigin = "anonymous";
@@ -69,7 +70,9 @@ export function createFeed({ dom, onSelect }) {
     meta.append(idEl, nameEl, typeEl);
 
     card.append(media, meta);
-    card.addEventListener("click", () => onSelect(item, image.src, image, card));
+    card.addEventListener("click", () =>
+      onSelect(item, image.dataset.originalSrc || image.src, image, card),
+    );
     return card;
   }
 
@@ -86,7 +89,12 @@ export function createFeed({ dom, onSelect }) {
       fragment.append(notFound, empty);
     } else if (isAssetMode) {
       for (const filename of items) {
-        const src = `${FF_PNG_BASE}${filename}`;
+        const src = store.assetSources.get(filename) || `${FF_PNG_BASE}${filename}`;
+        const source = src.startsWith(OBB_ASSET_BASE)
+          ? "obb"
+          : src.startsWith(FF_PNG_BASE)
+            ? "pngs"
+            : "cdn";
         fragment.append(
           createCard({
             item: { icon: filename },
@@ -94,7 +102,7 @@ export function createFeed({ dom, onSelect }) {
             id: "asset",
             name: String(filename).replace(/\.png$/i, ""),
             selected: selected?.icon === filename,
-            resolve: "pngs",
+            resolve: source,
           }),
         );
       }

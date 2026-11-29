@@ -11,6 +11,7 @@ import { getIconSourceStats } from "./data/icon-source.js";
 import { loadSettings } from "./data/settings.js";
 import { filterItemsBySearch } from "./utils/search.js";
 import { debounce, formatCount, formatEnumLabel } from "./utils/format.js";
+import "./utils/icon-fit.js";
 import { createFeed } from "./ui/feed.js";
 import { createDetailView } from "./ui/detail.js";
 import { renderPagination } from "./ui/pagination.js";
@@ -72,7 +73,7 @@ async function init() {
   });
   autocomplete = createAutocomplete({
     input: dom.search,
-    getItems: () => store.items,
+    getItems: () => (state.displayMode === 1 ? store.assetsList : store.items),
     limit: CONFIG.autocompleteLimit,
     onChoose: () => applyView(1),
   });
@@ -407,7 +408,7 @@ function applyView(page = 1) {
 function renderPage() {
   const isAssetMode = state.displayMode === 1;
   const query = isAssetMode ? dom.search.value.trim() : buildQuery();
-  const source = isAssetMode ? store.pngsList : store.currentItems;
+  const source = isAssetMode ? store.assetsList : store.currentItems;
 
   let filtered;
   if (isAssetMode) {
