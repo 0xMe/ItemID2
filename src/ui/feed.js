@@ -43,12 +43,6 @@ export function createFeed({ dom, onSelect }) {
     }
     media.append(image);
 
-    if (rarity && rarity !== "NONE") {
-      const badge = document.createElement("span");
-      badge.className = "item-card__badge mono";
-      badge.textContent = formatEnumLabel(rarity);
-      media.append(badge);
-    }
     if (resolve) {
       const tag = document.createElement("span");
       tag.className = "item-card__tag mono";

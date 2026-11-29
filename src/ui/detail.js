@@ -1,5 +1,5 @@
 import { FF_PNG_BASE, OBB_ASSET_BASE, SHAH_ICON_BASE } from "../config.js";
-import { formatEnumLabel } from "../utils/format.js";
+import { formatEnumLabel, formatRarityLabel } from "../utils/format.js";
 import { getDominantColor } from "../utils/color.js";
 import { ICON_UNKNOWN_URL } from "../data/icon-source.js";
 import { isEnabled } from "../data/settings.js";
@@ -67,13 +67,10 @@ export function createDetailView(container, { onClose }) {
   image.addEventListener("error", reveal);
   image.src = ICON_UNKNOWN_URL;
 
-  const badge = document.createElement("span");
-  badge.className = "detail__badge mono";
-  badge.hidden = true;
   const artCode = document.createElement("span");
   artCode.className = "detail__art-code";
   artCode.textContent = "visual record";
-  art.append(image, badge, artCode);
+  art.append(image, artCode);
 
   const info = document.createElement("div");
   info.className = "detail__info";
@@ -169,10 +166,9 @@ export function createDetailView(container, { onClose }) {
     const hasRarity = item.Rare && item.Rare !== "NONE";
     root.dataset.rarity = hasRarity ? item.Rare : "NONE";
     art.dataset.rarity = hasRarity ? item.Rare : "NONE";
-    badge.hidden = !hasRarity;
-    badge.textContent = hasRarity ? formatEnumLabel(item.Rare) : "";
-    chip.hidden = true;
-    chip.dataset.rarity = "";
+    chip.hidden = !hasRarity;
+    chip.textContent = hasRarity ? formatRarityLabel(item.Rare) : "";
+    chip.dataset.rarity = hasRarity ? item.Rare : "";
 
     typeTag.hidden = !item.itemType;
     typeTag.textContent = item.itemType ? `Type: ${formatEnumLabel(item.itemType)}` : "";

@@ -10,7 +10,13 @@ import { loadRepository } from "./data/repository.js";
 import { getIconSourceStats } from "./data/icon-source.js";
 import { loadSettings } from "./data/settings.js";
 import { filterItemsBySearch } from "./utils/search.js";
-import { debounce, formatCount, formatEnumLabel } from "./utils/format.js";
+import {
+  debounce,
+  formatCount,
+  formatEnumLabel,
+  formatRarityLabel,
+  normalizeRarityValue,
+} from "./utils/format.js";
 import "./utils/icon-fit.js";
 import { createFeed } from "./ui/feed.js";
 import { createDetailView } from "./ui/detail.js";
@@ -339,9 +345,8 @@ function buildEnums() {
     const fragment = document.createDocumentFragment();
     fragment.append(new Option("All", ""));
     for (const [value, count] of values) {
-      const label = count
-        ? `${formatEnumLabel(value)} · ${formatCount(count)}`
-        : formatEnumLabel(value);
+      const name = field === "Rare" ? formatRarityLabel(value) : formatEnumLabel(value);
+      const label = count ? `${name} · ${formatCount(count)}` : name;
       fragment.append(new Option(label, value));
     }
     dom.selects[field].replaceChildren(fragment);
@@ -355,7 +360,7 @@ function renderFilterChips() {
     if (!value) continue;
     const chip = document.createElement("span");
     chip.className = "chip";
-    chip.textContent = `${field}: ${formatEnumLabel(value)}`;
+    chip.textContent = `${field}: ${field === "Rare" ? formatRarityLabel(value) : formatEnumLabel(value)}`;
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "chip__remove";
@@ -570,9 +575,14 @@ function handleDisplayBasedOnURL() {
     const textTokens = [];
     for (const token of tokens) {
       const index = token.indexOf(":");
-      const field = index > 0 ? token.slice(0, index) : "";
-      if (ENUM_FIELDS.includes(field)) {
-        store.activeFilters[field] = token.slice(index + 1);
+      const rawField = index > 0 ? token.slice(0, index).trim() : "";
+      const field = ENUM_FIELDS.find(
+        (name) => name.toLowerCase() === rawField.toLowerCase(),
+      );
+      if (field) {
+        const rawValue = token.slice(index + 1).trim();
+        store.activeFilters[field] =
+          field === "Rare" ? normalizeRarityValue(rawValue) : rawValue;
         dom.selects[field].value = store.activeFilters[field];
       } else {
         textTokens.push(token);

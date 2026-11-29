@@ -583,23 +583,6 @@
   filter: drop-shadow(0 12px 20px var(--shadow));
   transition: transform var(--dur) var(--ease);
 }
-.item-card__badge {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 3;
-  padding: 3px 8px;
-  border: 1px solid color-mix(in srgb, var(--rarity) 45%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--rarity) 14%, var(--surface));
-  color: var(--rarity);
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  backdrop-filter: blur(8px);
-}
 .item-card__tag {
   position: absolute;
   bottom: 8px;
@@ -790,31 +773,6 @@
   filter: drop-shadow(0 18px 28px var(--shadow));
 }
 .detail__art img.detail__img--loading { opacity: 0; }
-.detail__badge {
-  position: absolute;
-  top: 12px; left: 12px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border: 1px solid color-mix(in srgb, var(--rarity, var(--accent)) 50%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--rarity, var(--accent)) 15%, var(--surface));
-  color: var(--rarity, var(--accent));
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  backdrop-filter: blur(8px);
-}
-.detail__badge::before {
-  content: "";
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-}
 .detail__art-code {
   position: absolute;
   right: 12px; bottom: 12px;

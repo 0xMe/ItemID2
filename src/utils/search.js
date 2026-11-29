@@ -1,3 +1,5 @@
+import { normalizeRarityValue } from "./format.js";
+
 function compileQuery(query) {
   return String(query)
     .trim()
@@ -23,9 +25,16 @@ function compileQuery(query) {
 
 function matchesCondition(item, condition) {
   if (condition.field) {
-    if (!Object.prototype.hasOwnProperty.call(item, condition.field)) return false;
-    const fieldValue = item[condition.field];
-    return fieldValue != null && String(fieldValue).toLowerCase() === condition.value;
+    const key = Object.keys(item).find(
+      (name) => name.toLowerCase() === condition.field.toLowerCase(),
+    );
+    if (!key) return false;
+    const fieldValue = item[key];
+    const expected =
+      key.toLowerCase() === "rare"
+        ? normalizeRarityValue(condition.value).toLowerCase()
+        : condition.value;
+    return fieldValue != null && String(fieldValue).toLowerCase() === expected;
   }
 
   return Object.values(item).some(
