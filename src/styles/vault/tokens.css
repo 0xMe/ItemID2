@@ -26,6 +26,7 @@
   --accent: #ffb63c;
   --accent-bright: #ffdaa9;
   --accent-ink: #2a1a00;
+  --accent-text: #ffb63c;
   --accent-wash: rgba(255, 182, 60, 0.13);
   --accent-line: rgba(255, 182, 60, 0.42);
   --good: #7fd6a3;
@@ -79,16 +80,18 @@
   --ink-invert: #ffffff;
   --line: rgba(25, 28, 35, 0.1);
   --line-strong: rgba(25, 28, 35, 0.18);
-  --accent: #a96400;
-  --accent-bright: #8a4f00;
-  --accent-ink: #ffffff;
-  --accent-wash: rgba(169, 100, 0, 0.1);
-  --accent-line: rgba(169, 100, 0, 0.4);
+  /* Same signal colour as dark; only the text-on-surface variant is darkened. */
+  --accent: #ffb63c;
+  --accent-bright: #ffdaa9;
+  --accent-ink: #2a1a00;
+  --accent-text: #a96400;
+  --accent-wash: rgba(255, 182, 60, 0.13);
+  --accent-line: rgba(255, 182, 60, 0.42);
   --good: #247a4d;
   --bad: #bd4235;
   --scrim: rgba(18, 20, 26, 0.5);
   --shadow: rgba(25, 28, 35, 0.16);
-  --glow: rgba(169, 100, 0, 0.18);
+  --glow: rgba(255, 182, 60, 0.22);
   --rarity-none: #7c828f;
   --rarity-white: #5f6470;
   --rarity-green: #247a4d;

@@ -37,7 +37,7 @@
   letter-spacing: -0.04em;
   line-height: 1.05;
 }
-.docs-hero h2 em { color: var(--accent); font-style: normal; }
+.docs-hero h2 em { color: var(--accent-text); font-style: normal; }
 .docs-hero__sub {
   max-width: 68ch;
   margin-top: 14px;
@@ -60,9 +60,9 @@
   font-weight: 600;
   transition: all var(--fast) var(--ease);
 }
-.docs-link.primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.docs-link.primary { border-color: var(--accent-text); background: var(--accent); color: var(--accent-ink); }
 @media (hover: hover) {
-  .docs-link:not(.primary):hover { border-color: var(--accent-line); color: var(--accent); }
+  .docs-link:not(.primary):hover { border-color: var(--accent-line); color: var(--accent-text); }
   .docs-link.primary:hover { background: var(--accent-bright); }
 }
 
@@ -98,7 +98,7 @@
   border: 1px solid var(--accent-line);
   border-radius: 7px;
   background: var(--accent-wash);
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 700;
@@ -136,12 +136,12 @@
   text-transform: uppercase;
   transition: all var(--fast) var(--ease);
 }
-@media (hover: hover) { .copy-btn:hover { border-color: var(--accent-line); color: var(--accent); } }
+@media (hover: hover) { .copy-btn:hover { border-color: var(--accent-line); color: var(--accent-text); } }
 .code-block pre {
   margin: 0;
   padding: 13px 14px;
   overflow-x: auto;
-  color: var(--accent-bright);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.6;
@@ -171,7 +171,7 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--surface-1);
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
 }
@@ -209,7 +209,7 @@
 .type-row:nth-child(odd) { background: var(--surface-1); }
 .type-row strong { color: var(--ink); font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600; }
 .type-row span { color: var(--ink-faint); font-family: var(--font-mono); font-size: 0.6875rem; text-align: right; }
-.type-row b { color: var(--accent); font-weight: 600; }
+.type-row b { color: var(--accent-text); font-weight: 600; }
 
 .docs-note {
   margin-top: 14px;
@@ -221,7 +221,7 @@
   font-size: 0.8125rem;
   line-height: 1.6;
 }
-.docs-note strong { color: var(--accent); }
+.docs-note strong { color: var(--accent-text); }
 
 @media (max-width: 760px) {
   .docs-grid, .field-grid { grid-template-columns: 1fr; }

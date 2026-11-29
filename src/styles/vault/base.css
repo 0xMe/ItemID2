@@ -36,7 +36,7 @@ img { display: block; max-width: 100%; }
 svg { display: block; }
 
 ::selection { background: var(--accent); color: var(--accent-ink); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 :focus:not(:focus-visible) { outline: none; }
 
 * { scrollbar-width: thin; scrollbar-color: var(--surface-4) transparent; }
