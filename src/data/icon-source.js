@@ -1,4 +1,4 @@
-import { FF_PNG_BASE, OBB_SPRITE_BASE, store } from "../config.js";
+import { FF_PNG_BASE, OBB_SPRITE_BASE, SHAH_ICON_BASE, store } from "../config.js";
 import { smartFetch } from "./cache.js";
 import { isEnabled } from "./settings.js";
 import {
@@ -21,7 +21,7 @@ let resolveToken = 0;
 const astcIconPromises = new Map();
 const astcIconResolvedKeys = new Set();
 const astcIconQueue = [];
-const iconSourceTimings = { cdn: [], obb: [], pngs: [], astc: [], unknown: [] };
+const iconSourceTimings = { cdn: [], obb: [], pngs: [], backup: [], astc: [], unknown: [] };
 const iconLoadStart = new WeakMap();
 let astcActiveDecodes = 0;
 let astcDecoderPromise = null;
@@ -51,6 +51,13 @@ export function resolveItemIcon(item, img, onResolved) {
   ) {
     const pngUrl = `${FF_PNG_BASE}${item.icon}.png`;
     if (!failedIconUrls.has(pngUrl)) candidates.push({ src: pngUrl, source: "pngs" });
+  }
+
+  if (itemId && isEnabled("source.backup")) {
+    const backupUrl = `${SHAH_ICON_BASE}${itemId}.png`;
+    if (!failedIconUrls.has(backupUrl)) {
+      candidates.push({ src: backupUrl, source: "backup" });
+    }
   }
 
   if (itemId && isEnabled("source.astc")) {

@@ -28,7 +28,7 @@ Used on phones and desktops against a static GitHub Pages deployment. The shippe
 - Autocomplete with keyboard navigation and `/` focus shortcut.
 - Data-derived rarity, type, and collection filters plus removable filter chips.
 - Gallery feed and adaptive list-detail layout; selected item can be shared to Telegram or opened in Google Lens.
-- Raw asset mode over the PNG list; four icon sources (cdn.json, ff-obb-pngs OBB sprites, ff-resources PNGs, ASTC WASM decode) with load timings, cache clearing, and source settings.
+- Raw asset mode over the PNG list; five icon sources (cdn.json, ff-obb-pngs OBB sprites, ff-resources PNGs, ShahGCreator backup icons, ASTC WASM decode) with load timings, cache clearing, and source settings.
 - Light/dark themes and reduced-motion support.
 - Static public hosting only: plain HTML/CSS/ES modules, no backend, no build server required.
 - Must stay light enough for low-end phones and constrained data connections.

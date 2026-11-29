@@ -14,7 +14,7 @@ A compact editorial archive of Free Fire item IDs, names, rarities and descripti
 - Gallery feed with four cards per row on tablet and desktop.
 - Adaptive list-detail: a fixed detail pane on large screens, an animated dialog on phones.
 - Raw asset mode for browsing every PNG from all shipped and remote lists, with search and suggestions across them.
-- Four switchable icon sources: `cdn.json`, ff-obb-pngs OBB sprites, the ff-resources PNG list, and locally decoded ASTC textures from the live CDN.
+- Five switchable icon sources: `cdn.json`, ff-obb-pngs OBB sprites, the ff-resources PNG list, ShahGCreator backup icons by item ID, and locally decoded ASTC textures from the live CDN.
 - Icon source timings, cache clearing, Telegram sharing and Google Lens lookup.
 - Editorial light and dark schemes with Web Animations motion and reduced-motion support.
 
@@ -44,7 +44,7 @@ src/
   vendor/astc-decode.js     local ASTC/WASM decoder
 ```
 
-Icon lookup order: `assets/data/cdn.json` → ff-obb-pngs OBB sprites → ff-resources PNG list → ASTC decode. A broken URL falls through to the next enabled source. Any source can be disabled in Settings. Astc decoding loads the vendored WASM from `assets/vendor/astc_decode_bg.wasm`.
+Icon lookup order: `assets/data/cdn.json` → ff-obb-pngs OBB sprites → ff-resources PNG list → ShahGCreator backup icons → ASTC decode. A broken URL falls through to the next enabled source. Any source can be disabled in Settings. Astc decoding loads the vendored WASM from `assets/vendor/astc_decode_bg.wasm`.
 
 ## Credits
 

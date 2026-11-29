@@ -1,4 +1,4 @@
-import { FF_PNG_BASE, OBB_ASSET_BASE } from "../config.js";
+import { FF_PNG_BASE, OBB_ASSET_BASE, SHAH_ICON_BASE } from "../config.js";
 import { formatEnumLabel } from "../utils/format.js";
 import { getDominantColor } from "../utils/color.js";
 import { ICON_UNKNOWN_URL } from "../data/icon-source.js";
@@ -9,6 +9,7 @@ const SOURCE_LABELS = {
   cdn: "CDN",
   obb: "OBB",
   pngs: "PNGs",
+  backup: "Backup",
   astc: "ASTC",
   unknown: "Unknown",
 };
@@ -18,6 +19,7 @@ function sourceFromUrl(src) {
   if (src === ICON_UNKNOWN_URL) return "unknown";
   if (src.startsWith("blob:") || src.startsWith("data:")) return "astc";
   if (src.startsWith(OBB_ASSET_BASE)) return "obb";
+  if (src.startsWith(SHAH_ICON_BASE)) return "backup";
   if (src.startsWith(FF_PNG_BASE)) return "pngs";
   return "cdn";
 }

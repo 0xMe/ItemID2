@@ -7,6 +7,8 @@ export const CONFIG = {
 export const FF_PNG_BASE =
   "https://raw.githubusercontent.com/0xme/ff-resources/refs/heads/main/pngs/300x300/";
 
+export const SHAH_ICON_BASE = "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/";
+
 export const OBB_ASSET_BASE =
   "https://raw.githubusercontent.com/0xMe/ff-obb-pngs/refs/heads/main/";
 
@@ -18,6 +20,7 @@ export const SOURCE_OPTIONS = [
   { id: "cdn", label: "CDN mapping", detail: "assets/data/cdn.json", key: "source.cdn" },
   { id: "obb", label: "OBB sprites", detail: "ff-obb-pngs / SPRITES", key: "source.obb" },
   { id: "pngs", label: "Icon list", detail: "ff-resources pngs list", key: "source.pngs" },
+  { id: "backup", label: "Backup icons", detail: "ShahGCreator / PNG by ID", key: "source.backup" },
   { id: "astc", label: "ASTC fallback", detail: "live CDN textures", key: "source.astc" },
 ];
 
