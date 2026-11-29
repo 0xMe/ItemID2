@@ -1,280 +1,257 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced Search Documentation</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: {
-                            800: '#1a1a1a',
-                            700: '#262626',
-                            600: '#404040',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .code-font {
-            font-family: 'IBM Plex Mono', monospace;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #262626;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #404040;
-            border-radius: 3px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #525252;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FF Archive — Search guide</title>
+  <meta name="description" content="Advanced search syntax and field reference for the FF Archive item index.">
+  <meta name="theme-color" content="#0c0e13">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/vault/tokens.css">
+  <link rel="stylesheet" href="src/styles/vault/base.css">
+  <link rel="stylesheet" href="src/styles/vault/components.css">
+  <link rel="stylesheet" href="src/styles/vault/responsive.css">
+  <link rel="stylesheet" href="src/styles/vault/docs.css">
+  <script type="module">
+    const root = document.documentElement;
+    const button = document.getElementById("docs-theme");
+    const meta = document.querySelector('meta[name="theme-color"]');
+
+    function apply(theme) {
+      root.dataset.theme = theme;
+      button?.setAttribute("aria-checked", String(theme === "light"));
+      if (meta) meta.content = theme === "light" ? "#f5f6fa" : "#0c0e13";
+    }
+
+    apply(localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+    button?.addEventListener("click", () => {
+      const next = root.dataset.theme === "light" ? "dark" : "light";
+      localStorage.setItem("theme", next);
+      apply(next);
+    });
+  </script>
 </head>
-<body class="code-font bg-black text-white min-h-screen">
-    <div class="container mx-auto px-4 py-8 max-w-5xl">
-        <!-- Header -->
-        <header class="bg-dark-800 rounded-xl p-6 mb-8 border border-dark-600">
-            <h1 class="text-3xl md:text-4xl font-bold mb-2">Advanced Search Documentation</h1>
-            <p class="text-gray-400">Learn how to use powerful search operators to find exactly what you're looking for</p>
-        </header>
+<body>
+  <h1 class="sr-only">FF Archive search guide</h1>
 
-        <!-- Search Syntax Section -->
-        <section class="bg-dark-800 rounded-xl p-6 mb-8 border border-dark-600">
-            <h2 class="text-2xl font-bold mb-4">Search Syntax</h2>
-            
-            <div class="mb-6">
-                <h3 class="text-xl font-semibold mb-2"><span class="bg-dark-600 text-white py-1 px-2 rounded mr-2">&&</span> OR Operator</h3>
-                <p class="mb-2 text-gray-400">Use <code class="bg-dark-700 text-white px-2 py-1 rounded code-font">&&</code> to separate groups of conditions where any group can match.</p>
-                <div class="bg-dark-700 p-4 rounded-lg mb-2">
-                    <pre class="text-white code-font overflow-x-auto">Icon_Emote_Hello&&Icon_Token_Camo</pre>
-                    <p class="text-gray-400 text-sm mt-1">Finds items that contain either "Icon_Emote_Hello" OR "Icon_Token_Camo".</p>
-                </div>
-            </div>
-            
-            <div class="mb-6">
-                <h3 class="text-xl font-semibold mb-2"><span class="bg-dark-600 text-white py-1 px-2 rounded mr-2">&</span> AND Operator</h3>
-                <p class="mb-2 text-gray-400">Use <code class="bg-dark-700 text-white px-2 py-1 rounded code-font">&</code> to combine conditions that must all be true.</p>
-                <div class="bg-dark-700 p-4 rounded-lg mb-2">
-                    <pre class="text-white code-font overflow-x-auto">Icon_Token_Camo&Rare:BLUE</pre>
-                    <p class="text-gray-400 text-sm mt-1">Finds items that contain both "Icon_Token_Camo" AND have rarity set to "BLUE".</p>
-                </div>
-            </div>
-            
-            <div class="mb-6">
-                <h3 class="text-xl font-semibold mb-2"><span class="bg-dark-600 text-white py-1 px-2 rounded mr-2">field:value</span> Field-Specific Search</h3>
-                <p class="mb-2 text-gray-400">Search within specific fields using the <code class="bg-dark-700 text-white px-2 py-1 rounded code-font">field:value</code> syntax. Field names are case-insensitive, and rarity also accepts the in-game tier names: COMMON, UNCOMMON, RARE, EPIC, MYTHIC, ARTIFACT, EPIC++, MYTHIC++ (e.g. <code class="bg-dark-700 text-white px-2 py-1 rounded code-font">RARE:ARTIFACT</code>).</p>
-                <div class="bg-dark-700 p-4 rounded-lg mb-2">
-                    <pre class="text-white code-font overflow-x-auto">collectionType:EMOTE&Rare:PURPLE</pre>
-                    <p class="text-gray-400 text-sm mt-1">Finds items where the collectionType is exactly "EMOTE" AND rarity is exactly "PURPLE".</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Available Fields Section -->
-        <section class="bg-dark-800 rounded-xl p-6 mb-8 border border-dark-600">
-            <h2 class="text-2xl font-bold mb-4">Available Fields</h2>
-            <p class="text-gray-400 mb-4">You can search by any of these fields using the field:value syntax:</p>
-            
-            <div class="bg-dark-700 p-4 rounded-lg">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="flex items-start">
-                        <span class="bg-dark-600 text-white px-2 py-1 rounded code-font text-sm mr-2">icon</span>
-                        <span class="text-gray-400 text-sm">The icon identifier for the item</span>
-                    </div>
-                    <div class="flex items-start">
-                        <span class="bg-dark-600 text-white px-2 py-1 rounded code-font text-sm mr-2">itemID</span>
-                        <span class="text-gray-400 text-sm">The unique identifier for the item</span>
-                    </div>
-                    <div class="flex items-start">
-                        <span class="bg-dark-600 text-white px-2 py-1 rounded code-font text-sm mr-2">description</span>
-                        <span class="text-gray-400 text-sm">The primary description of the item</span>
-                    </div>
-                    <div class="flex items-start">
-                        <span class="bg-dark-600 text-white px-2 py-1 rounded code-font text-sm mr-2">description2</span>
-                        <span class="text-gray-400 text-sm">Secondary description field</span>
-                    </div>
-                    <div class="flex items-start">
-                        <span class="bg-dark-600 text-white px-2 py-1 rounded code-font text-sm mr-2">Rare</span>
-                        <span class="text-gray-400 text-sm">The rarity level of the item</span>
-                    </div>
-                    <div class="flex items-start">
-                        <span class="bg-dark-600 text-white px-2 py-1 rounded code-font text-sm mr-2">isUnique</span>
-                        <span class="text-gray-400 text-sm">Whether the item is unique (true/false)</span>
-                    </div>
-                    <div class="flex items-start">
-                        <span class="bg-dark-600 text-white px-2 py-1 rounded code-font text-sm mr-2">IconInAB</span>
-                        <span class="text-gray-400 text-sm">Icon location identifier</span>
-                    </div>
-                    <div class="flex items-start">
-                        <span class="bg-dark-600 text-white px-2 py-1 rounded code-font text-sm mr-2">itemType</span>
-                        <span class="text-gray-400 text-sm">The type of item</span>
-                    </div>
-                    <div class="flex items-start">
-                        <span class="bg-dark-600 text-white px-2 py-1 rounded code-font text-sm mr-2">collectionType</span>
-                        <span class="text-gray-400 text-sm">The collection category of the item</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Item Types Section -->
-        <section class="bg-dark-800 rounded-xl p-6 mb-8 border border-dark-600">
-            <h2 class="text-2xl font-bold mb-4">Item Types & Rarities</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <h3 class="text-xl font-semibold mb-3">Rarity Types</h3>
-                    <div class="bg-dark-700 p-4 rounded-lg max-h-80 overflow-y-auto custom-scrollbar">
-                        <div class="grid grid-cols-1 gap-2" id="rarityTypesList">
-                            <!-- JavaScript will populate this -->
-                        </div>
-                    </div>
-                </div>
-                
-                <div>
-                    <h3 class="text-xl font-semibold mb-3">Collection Types</h3>
-                    <div class="bg-dark-700 p-4 rounded-lg max-h-80 overflow-y-auto custom-scrollbar">
-                        <div class="grid grid-cols-1 gap-2" id="collectionTypesList">
-                            <!-- JavaScript will populate this -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Advanced Examples Section -->
-        <section class="bg-dark-800 rounded-xl p-6 mb-8 border border-dark-600">
-            <h2 class="text-2xl font-bold mb-4">Advanced Examples</h2>
-            
-            <div class="mb-6">
-                <h3 class="text-xl font-semibold mb-2">Complex Boolean Search</h3>
-                <div class="bg-dark-700 p-4 rounded-lg mb-2">
-                    <pre class="text-white code-font overflow-x-auto">Icon_Emote_Hello&collectionType:EMOTE&&Icon_Token_Camo&collectionType:WEAPON_SKIN</pre>
-                    <p class="text-gray-400 text-sm mt-1">Finds items that are (Icon_Emote_Hello AND collectionType=EMOTE) OR (Icon_Token_Camo AND collectionType=WEAPON_SKIN).</p>
-                </div>
-            </div>
-            
-            <div class="mb-6">
-                <h3 class="text-xl font-semibold mb-2">Multiple Field Search</h3>
-                <div class="bg-dark-700 p-4 rounded-lg mb-2">
-                    <pre class="text-white code-font overflow-x-auto">Icon_Token_Camo&collectionType:WEAPON_SKIN&Rare:BLUE</pre>
-                    <p class="text-gray-400 text-sm mt-1">Finds items containing "Icon_Token_Camo" with collectionType=WEAPON_SKIN and rarity=BLUE.</p>
-                </div>
-            </div>
-            
-            <div class="mb-6">
-                <h3 class="text-xl font-semibold mb-2">Mixed Search</h3>
-                <div class="bg-dark-700 p-4 rounded-lg mb-2">
-                    <pre class="text-white code-font overflow-x-auto">collectionType:EMOTE&Rare:PURPLE&&collectionType:WEAPON_SKIN&Rare:ORANGE</pre>
-                    <p class="text-gray-400 text-sm mt-1">Finds items that are (collectionType=EMOTE AND rarity=PURPLE) OR (collectionType=WEAPON_SKIN AND rarity=ORANGE).</p>
-                </div>
-            </div>
-
-            <div class="mb-6">
-                <h3 class="text-xl font-semibold mb-2">Field-Specific Examples</h3>
-                <div class="bg-dark-700 p-4 rounded-lg mb-2">
-                    <pre class="text-white code-font overflow-x-auto">itemID:909000001</pre>
-                    <p class="text-gray-400 text-sm mt-1">Finds the item with ID 909000001.</p>
-                </div>
-                <div class="bg-dark-700 p-4 rounded-lg mb-2">
-                    <pre class="text-white code-font overflow-x-auto">isUnique:true&Rare:PURPLE</pre>
-                    <p class="text-gray-400 text-sm mt-1">Finds unique items with purple rarity.</p>
-                </div>
-                <div class="bg-dark-700 p-4 rounded-lg">
-                    <pre class="text-white code-font overflow-x-auto">description:Hello</pre>
-                    <p class="text-gray-400 text-sm mt-1">Finds items with "Hello" in their description.</p>
-                </div>
-            </div>
-        </section>
+  <header class="app-bar">
+    <div class="app-bar__inner">
+      <a class="brand" href="./index.html" aria-label="Back to FF Archive">
+        <span class="brand__mark" aria-hidden="true"><img src="icon/ff-item-icon.svg" alt="" width="24" height="24"></span>
+        <span class="brand__text">
+          <span class="brand__title">FF Archive</span>
+          <span class="brand__sub mono">Search guide / field manual</span>
+        </span>
+      </a>
+      <div class="app-bar__actions">
+        <button id="docs-theme" class="icon-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle light mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <script>
-        // Item Rarity Types
-        const RareType = {
-            ALL: 0,
-            WHITE: 1,
-            GREEN: 2,
-            BLUE: 3,
-            PURPLE: 4,
-            ORANGE: 5,
-            CARD: 6,
-            RED: 7,
-            PURPLE_PLUS: 8,
-            ORANGE_PLUS: 9,
-            NONE: 10,
-        };
+  <div class="app docs">
+    <section class="docs-hero" aria-labelledby="guide-title">
+      <span class="docs-hero__meta mono"><i aria-hidden="true"></i>Field manual · advanced search</span>
+      <h2 id="guide-title">Search like an <em>archivist.</em></h2>
+      <p class="docs-hero__sub">Every item record is searchable by name, ID, description and field. Combine conditions with boolean operators, narrow by rarity or collection, and paste any query into the archive's search bar.</p>
+      <div class="docs-links">
+        <a class="docs-link primary" href="./index.html">Open the archive <span aria-hidden="true">→</span></a>
+        <a class="docs-link" href="./index.html?q=Rare:Artifact">Try Rare:Artifact</a>
+      </div>
+    </section>
 
-        // Collection Types
-        const CollectionType = {
-            ALL: 0,
-            BANNER: 1,
-            HEADPIC: 2,
-            LOOTBOX: 3,
-            GAMEBAG: 4,
-            PARACHUTE: 5,
-            SKATE: 6,
-            WEAPON_SKIN: 7,
-            VEHICLE_SKIN: 8,
-            EMOTE: 9,
-            PIN: 10,
-            FLIGHT: 11,
-            GROUPANIM: 12,
-            MUSIC: 13,
-            TRANSFORM_EMOTE: 14,
-            TITLE: 16,
-            ACTION_JUMP: 17,
-            ACTION_FIRST_AID_KIT: 18,
-            ACTION_CROSS_WINDOW: 19,
-            ACTION_FALL: 20,
-            QUICK_CHAT: 21,
-            SKILL_SKIN: 22,
-            FINAL_SHOT: 23,
-            SUPER_EMOTE: 24,
-            LOADING_CARD: 25,
-            NONE: 26,
-        };
+    <section class="docs-section" aria-labelledby="syntax-title">
+      <div class="docs-section__head">
+        <h2 id="syntax-title" class="docs-section__title">Search syntax</h2>
+        <p class="docs-section__desc">Field names are case-insensitive. Values are matched exactly for fields and as substrings for free text.</p>
+      </div>
+      <div class="docs-grid">
+        <article class="doc-card">
+          <h3><span class="op-pill">&amp;&amp;</span> OR groups</h3>
+          <p>Separate groups with <code>&amp;&amp;</code>. Any group can match.</p>
+          <div class="code-block">
+            <div class="code-block__head"><span>Example</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>Icon_Emote_Hello&amp;&amp;Icon_Token_Camo</code></pre>
+            <p class="code-block__note">Finds items containing either name.</p>
+          </div>
+        </article>
+        <article class="doc-card">
+          <h3><span class="op-pill">&amp;</span> AND conditions</h3>
+          <p>Combine conditions inside a group with <code>&amp;</code>. All must match.</p>
+          <div class="code-block">
+            <div class="code-block__head"><span>Example</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>Icon_Token_Camo&amp;Rare:BLUE</code></pre>
+            <p class="code-block__note">Name contains the text and rarity is BLUE.</p>
+          </div>
+        </article>
+        <article class="doc-card">
+          <h3><span class="op-pill">field:value</span> Exact fields</h3>
+          <p>Use a field name plus a value to search one property.</p>
+          <div class="code-block">
+            <div class="code-block__head"><span>Example</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>collectionType:EMOTE&amp;Rare:PURPLE</code></pre>
+            <p class="code-block__note">Emote collection, purple rarity.</p>
+          </div>
+        </article>
+        <article class="doc-card">
+          <h3><span class="op-pill">/</span> Keyboard focus</h3>
+          <p>Press <code>/</code> anywhere in the archive to focus search, then use arrow keys for suggestions.</p>
+          <div class="code-block">
+            <div class="code-block__head"><span>Try</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>909000001</code></pre>
+            <p class="code-block__note">Looks up the item with ID 909000001.</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        // Function to display types using loops
-        function displayTypes() {
-            const rarityTypesList = document.getElementById('rarityTypesList');
-            const collectionTypesList = document.getElementById('collectionTypesList');
-            
-            // Display Rarity Types
-            for (const [key, value] of Object.entries(RareType)) {
-                const typeItem = document.createElement('div');
-                typeItem.className = 'flex justify-between items-center py-2 border-b border-dark-600 last:border-b-0';
-                typeItem.innerHTML = `
-                    <span class="text-white">${key}</span>
-                    <span class="text-gray-400 code-font">${value}</span>
-                `;
-                rarityTypesList.appendChild(typeItem);
-            }
-            
-            // Display Collection Types
-            for (const [key, value] of Object.entries(CollectionType)) {
-                const typeItem = document.createElement('div');
-                typeItem.className = 'flex justify-between items-center py-2 border-b border-dark-600 last:border-b-0';
-                typeItem.innerHTML = `
-                    <span class="text-white">${key}</span>
-                    <span class="text-gray-400 code-font">${value}</span>
-                `;
-                collectionTypesList.appendChild(typeItem);
-            }
+    <section class="docs-section" aria-labelledby="fields-title">
+      <div class="docs-section__head">
+        <h2 id="fields-title" class="docs-section__title">Available fields</h2>
+        <p class="docs-section__desc">Searchable properties on every item record.</p>
+      </div>
+      <div class="doc-card">
+        <div class="field-grid">
+          <div class="field-item"><code>icon</code><span>Icon identifier for the item</span></div>
+          <div class="field-item"><code>itemID</code><span>Unique item identifier</span></div>
+          <div class="field-item"><code>description</code><span>Primary item name</span></div>
+          <div class="field-item"><code>description2</code><span>Lore or secondary description</span></div>
+          <div class="field-item"><code>Rare</code><span>Rarity level or tier name</span></div>
+          <div class="field-item"><code>itemType</code><span>Item type</span></div>
+          <div class="field-item"><code>collectionType</code><span>Collection category</span></div>
+          <div class="field-item"><code>isUnique</code><span>Whether the item is unique</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="docs-section" aria-labelledby="types-title">
+      <div class="docs-section__head">
+        <h2 id="types-title" class="docs-section__title">Rarities &amp; collections</h2>
+        <p class="docs-section__desc">Stored enum values with their in-game tier names and numeric codes.</p>
+      </div>
+      <div class="docs-grid">
+        <div class="type-panel">
+          <h3>Rarity types</h3>
+          <div id="rarityTypesList" class="type-list"></div>
+        </div>
+        <div class="type-panel">
+          <h3>Collection types</h3>
+          <div id="collectionTypesList" class="type-list"></div>
+        </div>
+      </div>
+      <p class="docs-note"><strong>Rarity aliases:</strong> COMMON, UNCOMMON, RARE, EPIC, MYTHIC, ARTIFACT, EPIC++ and MYTHIC++ all work in search. For example <code>RARE:ARTIFACT</code> and <code>Rare:Red</code> return the same items.</p>
+    </section>
+
+    <section class="docs-section" aria-labelledby="examples-title">
+      <div class="docs-section__head">
+        <h2 id="examples-title" class="docs-section__title">Advanced examples</h2>
+        <p class="docs-section__desc">Combine operators to build precise lookups.</p>
+      </div>
+      <div class="docs-stack">
+        <article class="doc-card">
+          <h3>Complex boolean search</h3>
+          <div class="code-block">
+            <div class="code-block__head"><span>OR of two AND groups</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>Icon_Emote_Hello&amp;collectionType:EMOTE&amp;&amp;Icon_Token_Camo&amp;collectionType:WEAPON_SKIN</code></pre>
+          </div>
+        </article>
+        <article class="doc-card">
+          <h3>Multiple fields</h3>
+          <div class="code-block">
+            <div class="code-block__head"><span>All conditions</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>Icon_Token_Camo&amp;collectionType:WEAPON_SKIN&amp;Rare:BLUE</code></pre>
+          </div>
+        </article>
+        <article class="doc-card">
+          <h3>Mixed tiers</h3>
+          <div class="code-block">
+            <div class="code-block__head"><span>EPIC or MYTHIC</span><button class="copy-btn" type="button">Copy</button></div>
+            <pre><code>collectionType:EMOTE&amp;Rare:EPIC&amp;&amp;collectionType:EMOTE&amp;Rare:MYTHIC</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Free Fire resources and assets © Garena</p>
+      <p>Not affiliated with Garena or Free Fire. Assets are provided for educational and non-commercial use.</p>
+    </footer>
+  </div>
+
+  <script type="module">
+    const rarityTypes = [
+      ["NONE", "NONE", 0],
+      ["WHITE", "COMMON", 1],
+      ["GREEN", "UNCOMMON", 2],
+      ["BLUE", "RARE", 3],
+      ["PURPLE", "EPIC", 4],
+      ["ORANGE", "MYTHIC", 5],
+      ["CARD", "CARD (legacy)", 6],
+      ["RED", "ARTIFACT", 7],
+      ["PURPLE_PLUS", "EPIC++", 8],
+      ["ORANGE_PLUS", "MYTHIC++", 9],
+    ];
+
+    const collectionTypes = [
+      ["BANNER", 1], ["HEADPIC", 2], ["LOOTBOX", 3], ["GAMEBAG", 4],
+      ["PARACHUTE", 5], ["SKATE", 6], ["WEAPON_SKIN", 7], ["VEHICLE_SKIN", 8],
+      ["EMOTE", 9], ["PIN", 10], ["FLIGHT", 11], ["GROUPANIM", 12],
+      ["MUSIC", 13], ["TRANSFORM_EMOTE", 14], ["TITLE", 16], ["ACTION_JUMP", 17],
+      ["ACTION_FIRST_AID_KIT", 18], ["ACTION_CROSS_WINDOW", 19], ["ACTION_FALL", 20],
+      ["QUICK_CHAT", 21], ["SKILL_SKIN", 22], ["FINAL_SHOT", 23],
+      ["SUPER_EMOTE", 24], ["LOADING_CARD", 25], ["NONE", 26],
+    ];
+
+    function addRow(list, name, detail) {
+      const row = document.createElement("div");
+      row.className = "type-row";
+      const key = document.createElement("strong");
+      key.textContent = name;
+      const value = document.createElement("span");
+      value.textContent = detail;
+      row.append(key, value);
+      list.append(row);
+    }
+
+    const rarityList = document.getElementById("rarityTypesList");
+    for (const [stored, label, code] of rarityTypes) {
+      const row = document.createElement("div");
+      row.className = "type-row";
+      const key = document.createElement("strong");
+      key.textContent = stored;
+      const value = document.createElement("span");
+      const tier = document.createElement("b");
+      tier.textContent = label;
+      value.append(tier, document.createTextNode(` · ${code}`));
+      row.append(key, value);
+      rarityList.append(row);
+    }
+
+    const collectionList = document.getElementById("collectionTypesList");
+    for (const [name, code] of collectionTypes) addRow(collectionList, name, code);
+
+    for (const button of document.querySelectorAll(".copy-btn")) {
+      button.addEventListener("click", async () => {
+        const text = button.closest(".code-block").querySelector("code").textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = text;
+          document.body.append(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
         }
-
-        // Call the function when the page loads
-        window.onload = displayTypes;
-    </script>
+        button.textContent = "Copied";
+        window.setTimeout(() => { button.textContent = "Copy"; }, 1200);
+      });
+    }
+  </script>
 </body>
 </html>
