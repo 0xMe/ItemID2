@@ -16,6 +16,16 @@ export const OBB_SPRITE_BASE = `${OBB_ASSET_BASE}SPRITES/`;
 
 export const ENUM_FIELDS = ["Rare", "itemType", "collectionType"];
 
+export const DEFAULT_SORT = "default";
+
+export const SORT_OPTIONS = [
+  { id: "default", label: "Index order", short: "INDEX" },
+  { id: "itemID-asc", label: "Item ID · old → new", short: "↑ OLD" },
+  { id: "itemID-desc", label: "Item ID · new → old", short: "↓ NEW" },
+  { id: "name-asc", label: "Name · A → Z", short: "NAME A–Z" },
+  { id: "name-desc", label: "Name · Z → A", short: "NAME Z–A" },
+];
+
 export const SOURCE_OPTIONS = [
   { id: "cdn", label: "CDN mapping", detail: "assets/data/cdn.json", key: "source.cdn" },
   { id: "obb", label: "OBB sprites", detail: "ff-obb-pngs / SPRITES", key: "source.obb" },
@@ -37,6 +47,7 @@ export const FALLBACK_ENUMS = {
 
 export const state = {
   displayMode: 2,
+  sort: DEFAULT_SORT,
   currentPage: 1,
   selected: null,
   selectedSrc: "",

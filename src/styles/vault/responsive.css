@@ -25,6 +25,7 @@
   .controls__hint { display: none; }
   .fields { grid-template-columns: 1fr; gap: 10px; }
   .control-foot { flex-wrap: wrap; row-gap: 10px; }
+  .control-foot__actions { width: 100%; }
   #result-meta { width: 100%; text-align: left; }
 
   .feed { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }

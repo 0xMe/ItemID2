@@ -139,9 +139,15 @@
       <div id="active-filters" class="chip-row" aria-label="Active filters"></div>
 
       <div class="control-foot">
-        <div class="segmented" role="group" aria-label="Archive view">
-          <button id="AllItem_btn" type="button" value="2" aria-pressed="true">Items</button>
-          <button id="trashItem_btn" type="button" value="1" aria-pressed="false">Raw assets</button>
+        <div class="control-foot__actions">
+          <div class="sort-control">
+            <span id="sort-label" class="sort-control__label">Sort</span>
+            <div id="sort-pills" class="sort-control__pills" role="group" aria-labelledby="sort-label"></div>
+          </div>
+          <div class="segmented" role="group" aria-label="Archive view">
+            <button id="AllItem_btn" type="button" value="2" aria-pressed="true">Items</button>
+            <button id="trashItem_btn" type="button" value="1" aria-pressed="false">Raw assets</button>
+          </div>
         </div>
         <p id="result-meta" class="mono" aria-live="polite">Loading archive…</p>
       </div>

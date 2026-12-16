@@ -1,8 +1,10 @@
 import {
   CONFIG,
+  DEFAULT_SORT,
   ENUM_FIELDS,
   FALLBACK_ENUMS,
   isExpanded,
+  SORT_OPTIONS,
   state,
   store,
 } from "./config.js";
@@ -10,6 +12,7 @@ import { loadRepository } from "./data/repository.js";
 import { getIconSourceStats } from "./data/icon-source.js";
 import { loadSettings } from "./data/settings.js";
 import { filterItemsBySearch } from "./utils/search.js";
+import { sortResults } from "./utils/sort.js";
 import {
   debounce,
   formatCount,
@@ -96,6 +99,7 @@ async function init() {
     await loadRepository();
     if (dom.heroCount) dom.heroCount.textContent = formatCount(store.items.length);
     buildEnums();
+    buildSortOptions();
     handleDisplayBasedOnURL();
   } catch (error) {
     console.error("Archive failed to load:", error);
@@ -151,6 +155,7 @@ function cacheDom() {
     activeFilters: "active-filters",
     statsBtn: "stats-btn",
     stats: "source-stats",
+    sortPills: "sort-pills",
     settingsOpen: "settings-open",
     settingsClose: "settings-close-btn",
     settings: "settings-bg",
@@ -353,6 +358,34 @@ function buildEnums() {
   }
 }
 
+function buildSortOptions() {
+  const fragment = document.createDocumentFragment();
+  for (const option of SORT_OPTIONS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "sort-pill";
+    button.dataset.sort = option.id;
+    button.textContent = option.short;
+    button.setAttribute("aria-label", option.label);
+    button.addEventListener("click", () => {
+      state.sort = option.id;
+      syncSortButtons();
+      applyView(1);
+    });
+    fragment.append(button);
+  }
+  dom.sortPills.replaceChildren(fragment);
+  syncSortButtons();
+}
+
+function syncSortButtons() {
+  for (const button of dom.sortPills.querySelectorAll(".sort-pill")) {
+    const active = button.dataset.sort === state.sort;
+    button.classList.toggle("sort-pill--active", active);
+    button.setAttribute("aria-pressed", String(active));
+  }
+}
+
 function renderFilterChips() {
   const fragment = document.createDocumentFragment();
   for (const field of ENUM_FIELDS) {
@@ -426,16 +459,17 @@ function renderPage() {
     filtered = filterItemsBySearch(source, query);
   }
 
+  const sorted = sortResults(filtered, state.sort);
   const limit = isAssetMode ? CONFIG.perPageLimitAsset : CONFIG.perPageLimitItem;
-  const totalPages = Math.max(1, Math.ceil(filtered.length / limit));
+  const totalPages = Math.max(1, Math.ceil(sorted.length / limit));
   state.currentPage = Math.min(Math.max(1, state.currentPage), totalPages);
 
   const start = (state.currentPage - 1) * limit;
-  feed.render(filtered.slice(start, start + limit), isAssetMode, state.selected);
+  feed.render(sorted.slice(start, start + limit), isAssetMode, state.selected);
   staggerIn(dom.gallery.querySelectorAll(".item-card"), { step: 18, limit: 12 });
   renderPagination(dom, totalPages, state.currentPage, applyView);
 
-  dom.meta.textContent = `${formatCount(filtered.length)} results · page ${state.currentPage} of ${totalPages}`;
+  dom.meta.textContent = `${formatCount(sorted.length)} results · page ${state.currentPage} of ${totalPages}`;
   updateUrl();
 }
 
@@ -551,6 +585,7 @@ function updateUrl() {
   const query = buildQuery();
   if (query) params.set("q", query);
   if (state.displayMode !== 2) params.set("mode", state.displayMode);
+  if (state.sort !== DEFAULT_SORT) params.set("sort", state.sort);
   if (state.currentPage > 1) params.set("page", state.currentPage);
   const search = params.toString();
   const next = `${location.origin}${location.pathname}${search ? `?${search}` : ""}`;
@@ -593,6 +628,11 @@ function handleDisplayBasedOnURL() {
   dom.search.value = textGroups.join("&&");
   dom.clear.hidden = !dom.search.value;
   state.displayMode = params.get("mode") === "1" ? 1 : 2;
+  const requestedSort = params.get("sort") || DEFAULT_SORT;
+  state.sort = SORT_OPTIONS.some((option) => option.id === requestedSort)
+    ? requestedSort
+    : DEFAULT_SORT;
+  syncSortButtons();
   syncModeButtons();
   state.currentPage = Math.max(1, Number.parseInt(params.get("page"), 10) || 1);
   renderFilterChips();
@@ -608,7 +648,8 @@ function shareToTelegram() {
       (field) => `${field}:${store.activeFilters[field]}`,
     ),
   ].filter(Boolean).join("&");
-  const url = `${location.origin}${location.pathname}?q=${encodeURIComponent(query)}&mode=${state.displayMode}`;
+  const sort = state.sort === DEFAULT_SORT ? "" : `&sort=${encodeURIComponent(state.sort)}`;
+  const url = `${location.origin}${location.pathname}?q=${encodeURIComponent(query)}&mode=${state.displayMode}${sort}`;
   const inline = (value) => String(value ?? "—").replace(/`/g, "'");
   const title = [item.description, item.description2].filter(Boolean).join(" - ") || "Item";
   const message = `Title: \`${inline(title)}\`\nID: \`${inline(item.itemID)}\`\nIcon Name: \`${inline(item.icon)}\`\n\nView: ${url}`;
