@@ -1,7 +1,8 @@
-import { SOURCE_OPTIONS, DISPLAY_OPTIONS } from "../config.js";
+import { SOURCE_OPTIONS, DISPLAY_OPTIONS, ITEM_DATA_OPTIONS } from "../config.js";
 
 const STORAGE_KEY = "itemid.settings";
 const ORDER_KEY = "itemid.sourceOrder";
+const ITEM_DATA_KEY = "itemid.itemDataSource";
 const DEFAULT_ORDER = ["astc", "cdn", "obb", "pngs", "backup"];
 
 const defaults = Object.fromEntries(
@@ -28,6 +29,20 @@ export function setSetting(key, value) {
 
 export function isEnabled(key) {
   return settings[key] !== false;
+}
+
+export function getItemDataSource() {
+  try {
+    const saved = localStorage.getItem(ITEM_DATA_KEY);
+    if (ITEM_DATA_OPTIONS.some((option) => option.id === saved)) return saved;
+  } catch {}
+  return "both";
+}
+
+export function setItemDataSource(value) {
+  try {
+    localStorage.setItem(ITEM_DATA_KEY, value);
+  } catch {}
 }
 
 export function getSourceOrder() {

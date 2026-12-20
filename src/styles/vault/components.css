@@ -356,7 +356,7 @@
 
 .fields {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 12px;
 }
 .field {
@@ -1087,6 +1087,14 @@
   text-transform: uppercase;
 }
 .settings-list { display: grid; gap: 6px; }
+.settings-field { gap: 7px; }
+.settings-field::after { bottom: 16px; }
+.settings-hint {
+  margin-top: 9px;
+  color: var(--ink-faint);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
 .source-row {
   display: flex;
   align-items: center;

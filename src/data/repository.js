@@ -1,5 +1,7 @@
-import { FF_PNG_BASE, OBB_ASSET_BASE, store } from "../config.js";
+import { FF_PNG_BASE, OBB_ASSET_BASE, SHAH_ITEM_DATA_URL, store } from "../config.js";
+import { decodeMsgpack } from "../utils/msgpack.js";
 import { smartFetch } from "./cache.js";
+import { getItemDataSource } from "./settings.js";
 
 const SOURCES = {
   cdn: "assets/data/cdn.json",
@@ -44,6 +46,65 @@ async function readObbSprites() {
   }
 }
 
+async function readShahItems() {
+  const buffer = await smartFetch(SHAH_ITEM_DATA_URL, "item-data-cache-v1");
+  if (!buffer) return null;
+
+  const bytes = new Uint8Array(buffer);
+  let raw = buffer;
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    if (typeof DecompressionStream !== "function") return null;
+    const stream = new Blob([buffer])
+      .stream()
+      .pipeThrough(new DecompressionStream("gzip"));
+    raw = await new Response(stream).arrayBuffer();
+  }
+
+  const decoded = decodeMsgpack(raw);
+  return Array.isArray(decoded) ? decoded : null;
+}
+
+function normalizeShahItem(entry) {
+  if (!entry || entry.itemID == null) return null;
+  const type = entry.type ? String(entry.type).trim() : "";
+  return {
+    icon: entry.icon ? String(entry.icon) : "",
+    itemID: String(entry.itemID),
+    description: entry.name ? String(entry.name) : "",
+    description2: entry.description ? String(entry.description) : "",
+    Rare: entry.Rare ? String(entry.Rare).toUpperCase() : "NONE",
+    isUnique: "false",
+    itemType: type ? type.toUpperCase().replace(/[^A-Z0-9]+/g, "_") : "NONE",
+    collectionType: "NONE",
+    tag: entry.tag ? String(entry.tag) : "",
+  };
+}
+
+function chooseItems(localItems, shahItems) {
+  const mode = getItemDataSource();
+  const remote = (shahItems || []).map(normalizeShahItem).filter(Boolean);
+  if (mode === "local" || !remote.length) return localItems;
+
+  const byId = new Map();
+  for (const item of remote) {
+    if (!byId.has(item.itemID)) byId.set(item.itemID, item);
+  }
+  if (mode === "shah") return [...byId.values()];
+
+  const merged = [...localItems];
+  const localIds = new Set(localItems.map((item) => String(item.itemID)));
+  for (const [id, item] of byId) {
+    if (!localIds.has(id)) merged.push(item);
+  }
+  // Local records carry no version tag; fill it from Shah's index when available.
+  for (const item of merged) {
+    if (item.tag) continue;
+    const remoteItem = byId.get(String(item.itemID));
+    if (remoteItem?.tag) item.tag = remoteItem.tag;
+  }
+  return merged;
+}
+
 async function readPngs() {
   try {
     return await readJson(SOURCES.pngs);
@@ -57,11 +118,13 @@ async function readPngs() {
 }
 
 export async function loadRepository() {
-  const [cdn, obb, pngs, items] = await Promise.all([
+  const wantsShah = getItemDataSource() !== "local";
+  const [cdn, obb, pngs, items, shahItems] = await Promise.all([
     readJson(SOURCES.cdn),
     readObbSprites().catch(() => []),
     readPngs(),
     readJson(SOURCES.items),
+    wantsShah ? readShahItems().catch(() => null) : null,
   ]);
 
   const cdnMap = new Map();
@@ -87,6 +150,6 @@ export async function loadRepository() {
   store.assetSources = assetSources;
   store.assetsList = [...assetSources.keys()].sort((a, b) => a.localeCompare(b));
 
-  store.items = Array.isArray(items) ? items : [];
+  store.items = chooseItems(Array.isArray(items) ? items : [], shahItems);
   store.currentItems = store.items;
 }

@@ -9,12 +9,24 @@ export const FF_PNG_BASE =
 
 export const SHAH_ICON_BASE = "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/";
 
+export const SHAH_ITEM_DATA_URL = "https://ff-item.pages.dev/data.msgpack.gz";
+
+// Latest shipped OB version. Tags above it in the data (OB90, OB99) are
+// internal placeholder codes, not releases. Bump this when a new OB drops.
+export const MAX_OB_VERSION = 56;
+
+export const ITEM_DATA_OPTIONS = [
+  { id: "both", label: "Both (local + Shah G Creator)" },
+  { id: "local", label: "Item Data (local)" },
+  { id: "shah", label: "Shah G Creator's Item data" },
+];
+
 export const OBB_ASSET_BASE =
   "https://raw.githubusercontent.com/0xMe/ff-obb-pngs/refs/heads/main/";
 
 export const OBB_SPRITE_BASE = `${OBB_ASSET_BASE}SPRITES/`;
 
-export const ENUM_FIELDS = ["Rare", "itemType", "collectionType"];
+export const ENUM_FIELDS = ["Rare", "itemType", "collectionType", "tag"];
 
 export const DEFAULT_SORT = "default";
 
@@ -43,6 +55,7 @@ export const FALLBACK_ENUMS = {
   Rare: ["WHITE", "GREEN", "BLUE", "PURPLE", "ORANGE", "RED", "CARD", "PURPLE_PLUS", "ORANGE_PLUS", "NONE"],
   itemType: ["AVATAR", "CLOTHES", "COLLECTION", "TREASUREBOX", "BUNDLE", "DEBRIS", "PET", "VIRTUAL", "STICKER", "NONE"],
   collectionType: ["BANNER", "HEADPIC", "LOOTBOX", "WEAPON_SKIN", "VEHICLE_SKIN", "EMOTE", "QUICK_CHAT", "GAMEBAG", "NONE"],
+  tag: [],
 };
 
 export const state = {
@@ -65,7 +78,7 @@ export const store = {
   assetsList: [],
   assetSources: new Map(),
   cdnMap: new Map(),
-  activeFilters: { Rare: "", itemType: "", collectionType: "" },
+  activeFilters: { Rare: "", itemType: "", collectionType: "", tag: "" },
 };
 
 export function isExpanded() {

@@ -52,6 +52,24 @@ export function normalizeRarityValue(value) {
   return RARITY_CANONICAL[key] || trimmed.toUpperCase();
 }
 
+export function parseObVersion(value) {
+  const match = /^OB(\d+)$/i.exec(String(value ?? "").trim());
+  return match ? Number(match[1]) : null;
+}
+
+export function compareObVersions(a, b) {
+  const left = parseObVersion(a);
+  const right = parseObVersion(b);
+  if (left == null || right == null) return String(a).localeCompare(String(b));
+  return right - left;
+}
+
+export function formatFilterLabel(field, value) {
+  if (field === "Rare") return formatRarityLabel(value);
+  if (field === "tag") return String(value ?? "").toUpperCase();
+  return formatEnumLabel(value);
+}
+
 export function formatEnumLabel(value) {
   return String(value)
     .toLowerCase()

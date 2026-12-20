@@ -134,6 +134,10 @@
           <span class="field__label">Collection</span>
           <select id="collectionTypeSelect" class="field__input" aria-label="Filter by collection type"></select>
         </label>
+        <label class="field">
+          <span class="field__label">Version</span>
+          <select id="tagTypeSelect" class="field__input" aria-label="Filter by version"></select>
+        </label>
       </div>
 
       <div id="active-filters" class="chip-row" aria-label="Active filters"></div>
@@ -200,6 +204,14 @@
       <section class="settings-section">
         <h3 class="settings-section__title">Icon sources</h3>
         <div id="source-settings" class="settings-list"></div>
+      </section>
+
+      <section class="settings-section">
+        <h3 class="settings-section__title">Item data</h3>
+        <label class="field settings-field">
+          <select id="item-data-source" class="field__input" aria-label="Choose item data source"></select>
+        </label>
+        <p class="settings-hint">Both combines the local index with Shah G Creator's index. Changing this reloads the archive.</p>
       </section>
 
       <section class="settings-section">

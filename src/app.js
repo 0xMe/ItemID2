@@ -4,6 +4,7 @@ import {
   ENUM_FIELDS,
   FALLBACK_ENUMS,
   isExpanded,
+  MAX_OB_VERSION,
   SORT_OPTIONS,
   state,
   store,
@@ -14,11 +15,12 @@ import { loadSettings } from "./data/settings.js";
 import { filterItemsBySearch } from "./utils/search.js";
 import { sortResults } from "./utils/sort.js";
 import {
+  compareObVersions,
   debounce,
   formatCount,
-  formatEnumLabel,
-  formatRarityLabel,
+  formatFilterLabel,
   normalizeRarityValue,
+  parseObVersion,
 } from "./utils/format.js";
 import "./utils/icon-fit.js";
 import { createFeed } from "./ui/feed.js";
@@ -88,7 +90,10 @@ async function init() {
   });
   settings = createSettings({
     dom,
-    onChange: () => applyView(state.currentPage),
+    onChange: (reason) => {
+      if (reason === "itemData") reloadItemData();
+      else applyView(state.currentPage);
+    },
   });
   settings.bind();
 
@@ -163,6 +168,7 @@ function cacheDom() {
     commitList: "commit-list",
     sourceSettings: "source-settings",
     displaySettings: "display-settings",
+    itemDataSource: "item-data-source",
     clearCache: "clear-icon-cache",
     themeToggle: "setting-toggle-appearance-autoLanguage",
     overlay: "mainnnnn-bg",
@@ -183,6 +189,7 @@ function cacheDom() {
     Rare: document.getElementById("rareTypeSelect"),
     itemType: document.getElementById("itemTypeSelect"),
     collectionType: document.getElementById("collectionTypeSelect"),
+    tag: document.getElementById("tagTypeSelect"),
   };
   dom.themeMeta = document.querySelector('meta[name="theme-color"]');
 }
@@ -339,18 +346,23 @@ function buildEnums() {
     for (const item of store.items) {
       const value = item[field];
       if (value == null || value === "") continue;
+      if (field === "tag") {
+        const version = parseObVersion(value);
+        if (version == null || version > MAX_OB_VERSION) continue;
+      }
       const key = String(value);
       counts.set(key, (counts.get(key) || 0) + 1);
     }
     const values = counts.size
       ? [...counts.entries()]
-      : FALLBACK_ENUMS[field].map((value) => [value, 0]);
-    values.sort((a, b) => a[0].localeCompare(b[0]));
+      : (FALLBACK_ENUMS[field] || []).map((value) => [value, 0]);
+    if (field === "tag") values.sort((a, b) => compareObVersions(a[0], b[0]));
+    else values.sort((a, b) => a[0].localeCompare(b[0]));
 
     const fragment = document.createDocumentFragment();
     fragment.append(new Option("All", ""));
     for (const [value, count] of values) {
-      const name = field === "Rare" ? formatRarityLabel(value) : formatEnumLabel(value);
+      const name = formatFilterLabel(field, value);
       const label = count ? `${name} · ${formatCount(count)}` : name;
       fragment.append(new Option(label, value));
     }
@@ -393,7 +405,7 @@ function renderFilterChips() {
     if (!value) continue;
     const chip = document.createElement("span");
     chip.className = "chip";
-    chip.textContent = `${field}: ${field === "Rare" ? formatRarityLabel(value) : formatEnumLabel(value)}`;
+    chip.textContent = `${field}: ${formatFilterLabel(field, value)}`;
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "chip__remove";
@@ -471,6 +483,23 @@ function renderPage() {
 
   dom.meta.textContent = `${formatCount(sorted.length)} results · page ${state.currentPage} of ${totalPages}`;
   updateUrl();
+}
+
+async function reloadItemData() {
+  dom.meta.textContent = "Reloading archive…";
+  try {
+    await loadRepository();
+    if (dom.heroCount) dom.heroCount.textContent = formatCount(store.items.length);
+    clearFilters();
+    buildEnums();
+    state.selected = null;
+    state.selectedCard = null;
+    applyView(1);
+    if (isExpanded()) paneDetail.empty("Select an item to see its details");
+  } catch (error) {
+    console.error("Archive failed to reload:", error);
+    dom.meta.textContent = "Could not load the archive. Reload to retry.";
+  }
 }
 
 function emptyState(message) {

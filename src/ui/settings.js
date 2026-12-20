@@ -1,6 +1,8 @@
-import { SOURCE_OPTIONS, DISPLAY_OPTIONS } from "../config.js";
+import { SOURCE_OPTIONS, DISPLAY_OPTIONS, ITEM_DATA_OPTIONS } from "../config.js";
 import {
+  getItemDataSource,
   getSourceOrder,
+  setItemDataSource,
   setSetting,
   setSourceOrder,
   settings,
@@ -187,9 +189,20 @@ export function createSettings({ dom, onChange }) {
     }
   }
 
+  function renderItemDataOption() {
+    if (!dom.itemDataSource) return;
+    const fragment = document.createDocumentFragment();
+    for (const option of ITEM_DATA_OPTIONS) {
+      fragment.append(new Option(option.label, option.id));
+    }
+    dom.itemDataSource.replaceChildren(fragment);
+    dom.itemDataSource.value = getItemDataSource();
+  }
+
   function open() {
     closeRequest += 1;
     renderOptions();
+    renderItemDataOption();
     dom.settings.hidden = false;
     dom.scrim.hidden = false;
     dom.settingsOpen.setAttribute("aria-expanded", "true");
@@ -282,6 +295,10 @@ export function createSettings({ dom, onChange }) {
       await clearSiteCache().catch(() => {});
       clearIconCache();
       onChange();
+    });
+    dom.itemDataSource?.addEventListener("change", () => {
+      setItemDataSource(dom.itemDataSource.value);
+      onChange("itemData");
     });
     document.addEventListener("keydown", trapFocus);
   }

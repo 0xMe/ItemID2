@@ -10,7 +10,7 @@ A compact editorial archive of Free Fire item IDs, names, rarities and descripti
 
 - Search by keyword, item ID or description, with boolean syntax (`&&` for OR, `&` for AND, `field:value` for exact fields).
 - Autocomplete suggestions with keyboard navigation and `/` to focus search.
-- Rarity, item type and collection filters, generated from the shipped data.
+- Rarity, item type, collection and version (OB) filters, generated from the loaded data.
 - Gallery feed with four cards per row on tablet and desktop.
 - Adaptive list-detail: a fixed detail pane on large screens, an animated dialog on phones.
 - Raw asset mode for browsing every PNG from all shipped and remote lists, with search and suggestions across them.
